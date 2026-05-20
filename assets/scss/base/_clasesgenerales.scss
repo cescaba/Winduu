@@ -1,0 +1,98 @@
+.contenedor-paddings {
+    padding-top: 90px;
+    padding-bottom: 90px;
+
+    @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    @media (max-width: $bp-mobile-main) {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+}
+.producto-especial{
+    background-color:#F9F8F6;
+    padding: 38px 0px;
+        @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+       padding: 0px;
+    }
+     @media (max-width: $bp-mobile-main) {
+         padding: 0px;
+     }
+}
+.espacio-arriba-page {
+    /*
+    Usar esta clase solo para la parte superior de páginas con slider
+    Usar esta clase para la parte inferior de páginas con slider y sin slider
+    */
+    min-height: 90px;
+
+    @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+        min-height: 64px;
+    }
+
+    @media (max-width: $bp-mobile-main) {
+        min-height: 48px;
+    }
+}
+
+.espacio-arriba-sin-slider-page {
+    /*
+    Usar esta clase solo para la parte superior de páginas sin slider
+    */
+
+    min-height: 70px; // 90 + 70 = 160
+
+    @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+        min-height: 72px; // 64 + 72 = 136
+    }
+
+    @media (max-width: $bp-mobile-main) {
+        min-height: 64px; // 48 + 64 = 112
+    }
+}
+
+.botones-estandar {
+    @include button-text;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 13px 29px;
+    border-radius: 26px;
+    gap: 18px;
+    min-height: 52px;
+}
+
+.botones-estandar.btn--custom-color {
+    background-color: var(--btn-custom-bg, #C1F945);
+    border-color: var(--btn-custom-border, var(--btn-custom-bg, #C1F945));
+    color: var(--btn-custom-text, #1a1a1a);
+}
+
+.botones-estandar.btn--custom-color:hover {
+    background-color: var(--btn-custom-hover-bg, #7FB502);
+    border-color: var(--btn-custom-hover-border, var(--btn-custom-hover-bg, #7FB502));
+    color: var(--btn-custom-hover-text, var(--btn-custom-text, #1a1a1a));
+}
+
+.contenedor-icono-buton {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vfull{
+    height: 100vh;
+        display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}

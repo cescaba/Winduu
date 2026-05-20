@@ -1,0 +1,158 @@
+// assets/scss/components/_buttons.scss
+
+// --- MIXINS DE BOTONES ---
+@mixin btn-lima {
+    background-color: #C1F945;
+    color: $color-negro;
+}
+
+@mixin btn-blur {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(9px);
+    box-shadow: 0px 4px 8px 0px rgba(29, 28, 27, 0.04);
+    color: $color-blanco;
+}
+
+@mixin btn-negro {
+    background-color: #1A1A1A;
+    color: $color-blanco;
+}
+
+@mixin btn-blanco {
+    background-color: $color-blanco;
+    color: $color-gris-oscuro;
+}
+
+@mixin btn-gris {
+    background-color: #F9F8F6;
+    color: $color-gris-oscuro;
+}
+
+// --- BLOQUE PRINCIPAL ---
+.btn {
+    @include button-text;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 16px 30px;
+    border-radius: 50px;
+
+    // --- MODIFICADORES ---
+    &--lima {
+        @include btn-lima;
+        border-color:#C1F945;
+    }
+    &--lima:hover {
+        background-color: #7FB502;
+        border-color:#7FB502;
+    }
+
+    &--blur {
+        @include btn-blur;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    &--blur:hover {
+        color: #C1F945;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    &--negro {
+        @include btn-negro;
+    }
+    &--blanco {
+        @include btn-blanco;
+    }
+    
+    &--gris {
+        @include btn-gris;
+    }
+    &--blackwhite{
+        background-color: $color-blanco;
+        color:$color-negro;
+        border:1px solid $color-negro;
+    }
+    &--blackwhite:hover {
+        background-color: $color-negro;
+        color:$color-blanco;
+        border:1px solid $color-negro;
+    }
+}
+
+// --- BOTÓN CIRCULAR CON ICONO ---
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &::before {
+        content: '';
+        width: 24px;
+        height: 24px;
+        background-color: currentColor;
+        mask-image: url('assets/icons/lupa-icon-btn.svg');
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        mask-position: center;
+    }
+
+    // --- MODIFICADORES ---
+    &--lima {
+        @include btn-lima;
+    }
+
+    &--blur {
+        @include btn-blur;
+    }
+
+    &--negro {
+        @include btn-negro;
+    }
+
+    &--blanco {
+        background-color: $color-blanco;
+        color: $color-negro;
+    }
+}
+
+// --- TAGS ---
+.tag {
+    @include detail-text-small;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 12px;
+    border-radius: 12px;
+
+    // --- MODIFICADORES ---
+    &--blur {
+        background-color: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(18px);
+        box-shadow: 0px 4px 8px 0px rgba(29, 28, 27, 0.04);
+        color: $color-gris-oscuro;
+    }
+
+    &--lima {
+        background-color: #C1F945;
+        color: $color-negro;
+    }
+
+    &--negro {
+        background-color: #1A1A1A;
+        color: $color-blanco;
+    }
+
+    &--gris {
+        color: $color-gris-oscuro;
+    }
+    &--gris:hover {
+        background-color: #F9F8F6;
+    }
+}

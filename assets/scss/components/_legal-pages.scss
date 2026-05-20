@@ -1,0 +1,272 @@
+// assets/scss/components/_legal-pages.scss
+
+.legal-page {
+    min-height: 100vh;
+
+    &.contenedor-paddings {
+        @media (max-width: $bp-mobile) {
+            padding-top: 0; // Eliminamos el padding superior para controlar el margen desde el menu-nav (móvil) o sidebar (tablet)
+        }
+    }
+
+    &__layout {
+        display: flex;
+        gap: 90px;
+        align-items: stretch;
+        position: relative;
+
+        @media (max-width: $bp-tablet-main) {
+            gap: 33px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            display: block; // Modo bloque en móvil para mejor flujo vertical e impedir saltos
+        }
+    }
+
+    // --- NAVEGACIÓN MÓVIL (Independiente) ---
+    &__mobile-nav {
+        display: none; // Oculto en escritorio y tablet
+
+        @media (max-width: $bp-mobile) {
+            display: block;
+            // position: fixed y top controlados por JS (misma estrategia que sidebar desktop)
+            // Valor por defecto hasta que JS toma el control en DOMContentLoaded
+            position: fixed;
+            top: 0; // Desde el top para cubrir el hueco cuando el header se oculta
+            left: 0;
+            width: 100%;
+            z-index: 100; // Header tiene z-index: 1000, así que lo cubre cuando está visible
+            background-color: $color-blanco;
+            padding: 112px 20px 56px; // 112px top → texto "Ayuda" exactamente a 112px desde el top
+
+            &.is-scrolled {
+                box-shadow: 0px 4px 8px rgba(29, 28, 27, 0.04);
+                backdrop-filter: blur(9px);
+                -webkit-backdrop-filter: blur(9px);
+            }
+
+            // Re-aplicamos color de texto y tipografía específica
+            .other-button {
+                @include button-text;
+                color: $color-negro;
+                display: block;
+            }
+
+        }
+    }
+
+    // Ocupa en el flujo el espacio del nav flotante (que incluye 56px bottom padding de separación)
+    // Su altura la gestiona JS = (MOBILE_NAV_TOP - espacio_arriba_height) + mobileNav.offsetHeight
+    // Fondo blanco para bloquear elementos detrás; elementos con z-index > 0 aparecen encima
+    &__mobile-nav-spacer {
+        display: none;
+        background-color: $color-blanco;
+
+        @media (max-width: $bp-mobile) {
+            display: block;
+        }
+    }
+
+    &__mobile-list {
+        display: flex;
+        flex-direction: row; // Siempre horizontal
+        justify-content: flex-start;
+        gap: 8px; // Separación entre botones
+        width: 100%;
+
+        @media (max-width: 390px) {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            box-sizing: border-box;
+            width: calc(100% + 40px);
+            margin-left: -20px;
+            margin-right: -20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            scroll-padding-left: 20px;
+            scroll-padding-right: 20px;
+            scrollbar-width: none; // Firefox
+            -ms-overflow-style: none; // IE/Edge
+
+            &::-webkit-scrollbar {
+                display: none; // Chrome/Safari
+            }
+        }
+    }
+
+    &__mobile-item {
+        @include paragraph-xsmall;
+        flex: 0 0 auto;
+        width: fit-content;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        padding: 7px 11px;
+        background-color: transparent;
+        border: 1px solid $color-borde;
+        border-radius: 8px;
+        text-decoration: none;
+        color: $color-gris-texto;
+        text-align: center;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+
+        &--active {
+            color: $color-negro;
+            background-color: $color-gris-frio;
+            border-color: $color-gris-frio;
+        }
+
+        @media (max-width: 320px) {
+            font-size: 10px; // Extra peque para pantallas muy reducidas
+        }
+    }
+
+    &__mobile-item:first-child {
+        padding-right: 9px;
+    }
+
+    &__mobile-item:last-child {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    // --- SIDEBAR ESCRITORIO ---
+    &__sidebar-wrapper {
+        position: relative;
+        min-width: 350px; // Asegura ancho mínimo para evitar saltos
+
+        @media (max-width: $bp-mobile) {
+            display: none; // Ocultamos el sidebar original en móvil
+        }
+    }
+
+    &__sidebar {
+        position: fixed;
+        top: 160px; // valor por defecto hasta que JS toma el control
+        z-index: 50;
+        // top, width y left gestionados completamente por JS
+
+        @media (max-width: $bp-mobile) {
+            display: none; // fixed ignora display:none del padre, lo forzamos aquí
+        }
+    }
+
+    &__sidebar-title {
+        @include head-xsmall;
+        display: block;
+        margin-top: 0;
+        padding-bottom: 18px;
+
+        @media (max-width: $bp-tablet-main) {
+            padding-bottom: 18px;
+        }
+    }
+
+    &__sidebar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        @media (max-width: $bp-tablet-main) {
+            gap: 20px;
+        }
+    }
+
+    &__sidebar-item {
+        @include head-xsmall;
+        display: flex;
+        align-items: center;
+        height: 80px;
+        padding: 0 24px;
+        background-color: transparent;
+        border: 1px solid $color-borde;
+        border-radius: 18px;
+        text-decoration: none;
+        color: $color-gris-texto;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-xsmall;
+        }
+
+        &--active {
+            color: $color-negro;
+            background-color: $color-gris-frio;
+            border-color: $color-gris-frio;
+            font-weight: $fw-regular;
+        }
+
+        &:hover:not(&--active) {
+            background-color: $color-gris-claro;
+            color: $color-taupe;
+            border-color: $color-gris-claro;
+        }
+    }
+
+    // --- CONTENIDO ---
+    &__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 1739px;
+        transition: margin-top 0.3s ease; // Suavizar la entrada del menú absoluto
+
+        @media (max-width: $bp-tablet-main) {
+            min-height: 1390px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            min-height: 0;
+            height: auto;
+        }
+    }
+
+    &__title {
+        @include head-large;
+        color: $color-negro;
+        margin-top: 0;
+        padding-bottom: 36px;
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-medium;
+            padding-bottom: 30px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-medium;
+            padding-bottom: 24px;
+        }
+    }
+
+    &__text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: $color-negro;
+
+        p,
+        &>* {
+            @include paragraph-xlarge;
+
+            @media (max-width: $bp-tablet-main) {
+                @include paragraph-large;
+            }
+
+            @media (max-width: $bp-mobile) {
+                @include paragraph-large;
+            }
+        }
+
+        @media (max-width: $bp-mobile) {
+            flex: 0;
+            justify-content: flex-start;
+            gap: 24px;
+        }
+    }
+}

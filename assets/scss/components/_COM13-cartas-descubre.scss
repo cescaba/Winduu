@@ -1,0 +1,226 @@
+.COM13-cartas-descubre {
+  padding-top:180px;
+  padding-bottom:90px;
+  background-color: $color-blanco;
+  --COM13-cartas-descubre-columns: 2;
+  --COM13-cartas-descubre-gap: 20px;
+
+  &__header {
+    margin-bottom: 96px;
+     width: 692px;
+  }
+
+  &__title {
+    @include head-large;
+    color: $color-negro;
+        width: 550px;
+  }
+
+  &__subtitle {
+    @include paragraph-xlarge;
+    color: $color-texto-alt;
+    margin-top: 36px;
+    max-width: 720px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--COM13-cartas-descubre-columns), minmax(0, 1fr));
+    gap: var(--COM13-cartas-descubre-gap);
+  }
+
+  &__card {
+    position: relative;
+    min-height: 562px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-start;
+    color: $color-blanco;
+    transition: transform .2s ease;
+  }
+
+  &__card-content {
+    margin: 0px;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    padding: 56px 56px 0px 56px;
+    height: 281px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(9px);
+    clip-path: inset(0);
+  }
+
+  &__card-title {
+    @include head-medium;
+    color: $color-blanco;
+  }
+
+  &__card-description {
+    @include paragraph-large;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  &__card:nth-child(2) {
+    .COM13-cartas-descubre__card-title,
+    .COM13-cartas-descubre__card-description {
+      color: $color-negro;
+    }
+  }
+
+  &__card-button {
+    position: absolute;
+    right: 42px;
+    bottom: 42px;
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: $color-blanco;
+    text-decoration: none;
+    backdrop-filter: blur(9px);
+  }
+
+  .icon-arrow-more {
+    width: 15.48px;
+    height: 10.52px;
+  }
+
+  &__card:hover {
+    transform: scale(1.02);
+  }
+
+  &__card-button:hover,
+  &__card-button:focus-visible {
+    color: $color-lima;
+  }
+}
+
+.espacio-blanco{
+  padding-bottom:90px;
+}
+@media (max-width: 1194px) {
+.espacio-blanco{
+  padding-bottom:64px;
+}
+  .COM13-cartas-descubre {
+    padding-top:128px;
+    padding-bottom:64px;
+    --COM13-cartas-descubre-gap: 24px;
+
+    &__header {
+      margin-bottom: 64px;
+      width: 537px;
+    }
+
+    &__title {
+      @include head-medium;
+      width: 350px;
+    }
+
+    &__subtitle {
+      @include paragraph-large;
+      margin-top: 30px;
+    }
+
+    &__card {
+      position: relative;
+      min-height: 432px;
+      border-radius: 12px;
+    }
+
+    &__card-content {
+      width: 100%;
+      padding: 42px 36px 0px 41px;
+      height: 210px;
+    }
+
+    &__card-title {
+      @include head-xsmall;
+    }
+
+    &__card-description {
+      @include paragraph-xsmall;
+    }
+      &__card-button {
+    width: 45.81px;
+    height: 45.81px;
+        right: 36.2px;
+    bottom: 42.19px;
+  }
+
+    .icon-arrow-more {
+      width: 13.64px;
+      height: 9.27px;
+    }
+  } 
+}
+@media (max-width: 768px) {
+  .espacio-blanco{
+  padding-bottom:48px;
+}
+    .COM13-cartas-descubre {
+    padding-top:96px;
+    padding-bottom:48px;
+    --COM13-cartas-descubre-gap: 20px;
+  &__grid {
+    grid-template-columns: repeat(var(--COM13-cartas-descubre-columns), minmax(1, 1fr));
+  }
+    &__header {
+      margin-bottom: 56px;
+      width: 100%;
+    }
+
+    &__title {
+      @include head-medium;
+      width: 350px;
+    }
+
+    &__subtitle {
+      @include paragraph-large;
+      margin-top:24px;
+    }
+
+    &__card {
+      position: relative;
+      min-height: 432px;
+      border-radius: 12px;
+    }
+
+    &__card-content {
+      width: 100%;
+      padding: 40px 36px 0px 39px;
+      height: 220px;
+    }
+
+    &__card-title {
+      @include head-xsmall;
+    }
+
+    &__card-description {
+      @include paragraph-small;
+    }
+  &__card-button {
+    right: 20px;
+    bottom: 22px;
+    width: 52px;
+    height: 52px;
+
+    
+  }
+    .icon-arrow-more {
+      width: 15.48px;
+      height: 10.52px;
+    }
+  } 
+}

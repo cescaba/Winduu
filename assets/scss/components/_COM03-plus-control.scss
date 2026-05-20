@@ -1,0 +1,234 @@
+// Componente: Plus Control (Expandable Feature Card)
+
+.COM03-plus-control {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  width: 100%;
+  height: 100%;
+
+  &[data-open-on-card-click="true"] {
+    cursor: pointer;
+  }
+
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(249, 248, 246, 0.25);
+    border-radius: 74px; // igual al header
+    z-index: 5;
+  }
+
+    &.is-disabled {
+
+  pointer-events: none;
+
+  .COM03-plus-control__header {
+    cursor: not-allowed;
+  }
+
+  .COM03-plus-control__header,
+  .COM03-plus-control__content {
+    opacity: 0.6;
+  }
+
+  /* 🔥 Cambiar + por X */
+  .COM03-plus-control__icon {
+    transform: rotate(45deg);
+  }
+
+}
+
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 48px 28px;
+
+    width: 100%;
+    background: $color-gris-frio;
+    border-radius: 74px;
+    border: none;
+    text-align: left;
+
+    &:hover {
+      background: $color-lima;
+    }
+  }
+
+  &__title {
+    @include head-medium;
+    width: auto;
+    max-width: 186px;
+    color: $color-negro;
+    flex: 1;
+  }
+
+  &__button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    gap: 8px;
+    width: 52px;
+    height: 52px;
+    background: $color-negro;
+    border-radius: 26px;
+    border: none;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    color: $color-blanco;
+
+    &-horizontal,
+    &-vertical {
+      transition: none;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    width: 100%;
+    max-width: 343px;
+    justify-self: center;
+    opacity: 1;
+    flex: 1;
+   justify-content: flex-start
+  }
+
+  &__description {
+    @include paragraph-large;
+    width: 100%;
+    color: $color-texto-alt;
+    margin: 0;
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+
+    span {
+      @include detail-text-small;
+      color: $color-gris-medio;
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+      color: $color-gris-medio;
+      transition: transform 0.2s ease;
+    }
+  }
+
+
+  // Mobile
+  @media (max-width: $bp-mobile-main) {
+    max-width: $container-mobile-main;
+    gap: 36px;
+    &__header {
+      padding: 36px 42px;
+      border-radius: 56px;
+    }
+    &__title {
+      font-size: $fs-h-xsmall;
+      line-height: 32px;
+      max-width: none;
+    }
+    &__button {
+      width: 42px;
+      height: 42px;
+      padding: 12px;
+      border-radius: 24px;
+    }
+    &__icon {
+      width: 18px;
+      height: 18px;
+    }
+    &__content {
+      max-width: 100%;
+      padding: 0 43.5px;
+      gap: 14px;
+    }
+    &__description {
+      font-size: $fs-p-small;
+      line-height: 22px;
+    }
+    &__link {
+      gap: 9px;
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  // Tablet
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    max-width: $container-tablet-main;
+    gap: 36px;
+    &__header {
+      padding: 36px 41px;
+      border-radius: 56px;
+    }
+    &__title {
+      font-size: $fs-h-xsmall;
+      line-height: 32px;
+      max-width: 140px;
+    }
+    &__button {
+      width: 42px;
+      height: 42px;
+      padding: 12px;
+      border-radius: 24px;
+    }
+    &__icon {
+      width: 18px;
+      height: 18px;
+    }
+    &__content {
+      max-width: 100%;
+      gap: 14px;
+      padding-inline: 42px;
+    }
+    &__description {
+      font-size: $fs-p-small;
+      line-height: 22px;
+    }
+    &__link {
+      gap: 9px;
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  // Desktop
+  @media (min-width: $bp-desktop-main) {
+    max-width: $container-desktop-main;
+    &__header {
+      padding: 48px 56px;
+    }
+    &__title {
+      max-width: 186px;
+    }
+  }
+}

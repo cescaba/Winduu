@@ -1,0 +1,213 @@
+.com-blog-cards {
+  padding-top: 90px;
+  padding-bottom: 90px;
+
+  &__header {
+    margin-bottom: 96px;
+  }
+
+  &__eyebrow {
+    @include detail-text-small;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: $color-gris-medio;
+    margin: 0 0 12px;
+  }
+
+  &__title {
+    @include head-large;
+    color: $color-negro;
+  }
+
+  &__slider {
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__nav-button {
+    width: 52px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0px 4px 8px rgba(29, 28, 27, 0.04);
+    backdrop-filter: blur(9px);
+    border-radius: 50%;
+    border: none;
+    position: absolute;
+    top: 146px;
+    transform: translateY(-50%);
+    z-index: 10;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+
+    &:hover {
+      background-color: $color-lima;
+      color: $color-negro;
+    }
+
+    &--prev {
+      left: 25px;
+    }
+
+    &--next {
+      right: 25px;
+    }
+
+    &.swiper-button-disabled {
+      display: none;
+    }
+
+    @media (max-width: $bp-mobile-main) {
+      display: none;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 293px;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px;
+  }
+
+  &__date {
+    margin: 18px 0 2px;
+    @include detail-text-small;
+    color: $color-gris-oscuro;
+  }
+
+  &__h3 a {
+    @include head-medium;
+    color: $color-negro;
+  }
+
+  &__h3 {
+    margin-bottom: 18px;
+  }
+
+  &__excerpt {
+    margin-bottom: 20px;
+    @include paragraph-large;
+  }
+
+  &__more {
+    gap: 10px;
+    @include detail-text-small;
+    color: $color-gris-medio;
+    text-transform: uppercase;
+    display: flex;
+    align-items: flex-start;
+    align-content: center;
+    flex-direction: row;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  &__more span {
+    color: $color-gris-medio;
+    width: 16.67px;
+    height: 11.33px;
+  }
+
+  &__info {
+    max-width: 340px;
+  }
+}
+
+.com-blog-cards__img--placeholder {
+  height: 260px;
+}
+
+.com-blog-cards__arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.com-blog-cards__media:hover .com-blog-cards__arrow {
+  opacity: 1;
+}
+
+@media (max-width: 1194px) {
+  .com-blog-cards {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  &__title {
+    @include head-medium;
+
+  }
+    &__header {
+      margin-bottom: 56px;
+    }
+
+    &__h3 a {
+      @include head-xsmall;
+    }
+
+    &__excerpt {
+      @include paragraph-xsmall;
+    }
+
+    &__info {
+      max-width: 260px;
+    }
+
+    &__img {
+      height: 225px;
+    }
+
+    &__nav-button {
+      top: 112px;
+    }
+  }
+}
+
+
+@media (max-width: 655px) {
+  .com-blog-cards__slider {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-bottom: 6px;
+  }
+
+  .com-blog-cards__card {
+    width: 320px;
+  }
+
+  .com-blog-cards {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    &__h3 a {
+      @include head-xsmall;
+    }
+
+    &__excerpt {
+      @include paragraph-xsmall;
+    }
+
+    &__info {
+      max-width: 260px;
+    }
+
+    &__img {
+      height: 205px;
+    }
+  }
+}

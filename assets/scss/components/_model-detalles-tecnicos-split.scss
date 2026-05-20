@@ -1,0 +1,122 @@
+// Variante split del detalle tecnico: ancho total y filas distribuidas en dos columnas.
+.product-specs-split {
+  width: 100%;
+
+  &__card {
+    width: 100%;
+    background: $color-blanco;
+    border-radius: 18px;
+    border: 1px solid $color-gris-claro;
+    padding: 35px 41px;
+    box-sizing: border-box;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    border-bottom: 1px solid #ececec;
+    padding-bottom: 24px;
+  }
+
+  &__title {
+    @include head-medium;
+    margin: 0;
+    text-align: left;
+  }
+
+  &__subtitle {
+    @include detail-text-small;
+    margin: 0;
+    text-align: left;
+    color: #82807f;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 120px;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 21px 0 21px 0;
+    border-bottom: 1px solid #ececec;
+  }
+
+  &__column .product-specs-split__row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &__label {
+    @include detail-text-small;
+    text-align: left;
+    color: $color-negro;
+  }
+
+  &__value {
+    @include paragraph-small;
+    text-align: right;
+    color: #9a9897;
+    margin-left: 16px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: $bp-mobile-main) {
+    &__card {
+      padding: 35px 24px;
+      border-radius: 18px;
+    }
+
+    &__header {
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+    }
+
+    &__title {
+      @include head-xsmall;
+    }
+
+    &__body {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    &__row {
+      padding: 16px 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    &__value {
+      margin-left: 0;
+      text-align: left;
+    }
+  }
+
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    &__card {
+      padding: 35px 30px;
+    }
+
+    &__body {
+      gap: 0 40px;
+    }
+
+    &__title {
+      @include head-xsmall;
+    }
+  }
+}

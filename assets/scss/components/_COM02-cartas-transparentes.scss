@@ -1,0 +1,181 @@
+.COM02-cartas-transparentes {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background-color: $color-blanco;
+  --COM02-cartas-transparentes-columns: 3;
+  --COM02-cartas-transparentes-gap: 20px;
+  width:100%;
+  &__header {
+    margin-bottom: 96px;
+  }
+
+  &__title {
+    @include head-large;
+    color: $color-negro;
+  }
+
+  &__subtitle {
+    @include paragraph-large;
+    color: $color-gris-oscuro;
+    margin-top: 16px;
+    max-width: 720px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--COM02-cartas-transparentes-columns), minmax(0, 1fr));
+    gap: var(--COM02-cartas-transparentes-gap);
+  }
+
+  &__card {
+    position: relative;
+    min-height: 562px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-start;
+    color: $color-blanco;
+  }
+
+  &__card-content {
+    margin: 0px;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    padding: 56px 0px 0px 56px;
+    height: 281px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+
+  &__card-title {
+    @include head-medium;
+    color: $color-blanco;
+  }
+
+  &__card-description {
+    @include paragraph-large;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 320px;
+  }
+
+  &--columns-1 {
+    --COM02-cartas-transparentes-columns: 1;
+  }
+
+  &--columns-2 {
+    --COM02-cartas-transparentes-columns: 2;
+  }
+
+  &--columns-3 {
+    --COM02-cartas-transparentes-columns: 3;
+  }
+}
+
+@media (max-width: $bp-mobile-main) {
+  .COM02-cartas-transparentes {
+    --COM02-cartas-transparentes-columns: 1;
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    &__header {
+      margin-bottom: 56px;
+    }
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__card {
+      min-height: 432px;
+    }
+
+    &__card-title {
+      @include head-xsmall;
+    }
+
+    &__card-description {
+      @include paragraph-small;
+    }
+
+    &__card-content {
+      height: 220px;
+      padding: 40px 40px 0px 36px;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (min-width: 1195px) and (max-width: #{$bp-desktop - 1px}) {
+  .COM02-cartas-transparentes {
+    padding-top: 90px;
+    padding-bottom: 90px;
+
+    &__header {
+      margin-bottom: 64px;
+    }
+
+    &__card {
+      height: 432px;
+    }
+
+    &__card-title {
+      @include head-xsmall;
+    }
+
+    &__card-description {
+      @include paragraph-small;
+    }
+
+    &__card-content {
+      height: 220px;
+      padding: 40px 40px 0px 36px;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (min-width: $bp-mobile-main) and (max-width: 1194px) {
+  .COM02-cartas-transparentes {
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    // >.container {
+    //   max-width: 100%;
+    //   width: 100%;
+    //   padding: 0;
+    // }
+&__header{
+  margin-bottom: 64px;
+}
+    &__card {
+      position: relative;
+      min-height: 432px;
+    }
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__card-title {
+      @include head-xsmall;
+    }
+
+    &__card-description {
+      @include paragraph-small;
+    }
+    &__grid {
+      gap: 24px;
+    }
+    &__card-content {
+      min-height: 220px;
+      height: auto;
+      padding: 40px 40px 40px 36px;
+    }
+  }
+}

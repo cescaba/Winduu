@@ -1,0 +1,721 @@
+.quienes-somos-main {
+    background-color: $color-blanco;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.quienes-somos-hero {
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+}
+
+
+
+.quienes-somos-hero__content {
+    display: flex;
+    flex-direction: column;
+    width: 692px;
+    margin-left: 161px;
+    margin-bottom: 128px;
+}
+
+
+.quienes-somos-hero__container2 {
+
+    max-width: 748px;
+    height: auto;
+    display: block;
+    margin-top: 152px;
+    margin-left: 162px;
+    align-self: flex-start;
+    padding: 56px;
+    border-radius: 18px;
+    background-color: rgba($color-blanco, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+
+.quienes-somos-hero__title {
+    @include head-large;
+    color: $color-blanco;
+    margin-bottom: 36px;
+}
+
+.quienes-somos-hero__text {
+    @include paragraph-xlarge;
+    color: $color-blanco;
+
+
+}
+
+// Toggle segundo hero — oculto por defecto (desktop/tablet)
+.quienes-somos-hero__media-duplicate,
+.quienes-somos-hero__view-toggle {
+    display: none;
+}
+
+// Icono texto oculto por defecto (solo se muestra en is-media-mode)
+.quienes-somos-hero__view-toggle-text {
+    display: none;
+}
+
+.quienes-somos-hero__view-toggle-icon,
+.quienes-somos-hero__view-toggle-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+}
+
+.quienes-somos-hero__view-toggle-text {
+    display: none;
+}
+
+.quienes-somos-hero__view-toggle-image--media {
+    width: 17px;
+    height: 15px;
+    display: block;
+}
+
+.quienes-somos-hero__view-toggle-image--text {
+    width: 12px;
+    height: 14px;
+    display: block;
+}
+
+.quienes-somos-hero__container2 .quienes-somos-hero__text {
+    margin-bottom: 59px;
+
+    @media (max-width: $bp-tablet-main) {
+        margin-bottom: 39px;
+    }
+}
+
+.btn__lima {
+    @extend .btn;
+    @include btn-negro;
+    margin-top: 48px;
+    width: 135px;
+    height: 52px;
+}
+
+.quienes-somos-tec {
+    height: auto;
+    // margin: 186px 161px 0 161px;
+}
+
+.quienes-somos-tec__content {
+    width: 702px;
+}
+
+
+.quienes-somos-tec__title {
+    @include head-large;
+    color: $color-negro;
+}
+
+.quienes-somos-tec__text {
+    @include paragraph-xlarge;
+    color: $color-texto-alt;
+    margin-top: 36px;
+    max-width: 702px;
+}
+
+.quienes-somos-tec__text span {
+    display: block;
+    margin-top: 20px;
+    width: 702px;
+
+}
+
+.quienes-somos-tec__cap {
+    margin-top: 180px;
+}
+
+.quienes-somos-tec__cap-title {
+    @include head-large;
+    color: $color-negro;
+}
+
+.quienes-somos-tec__cap-text {
+    @include paragraph-xlarge;
+    color: $color-texto-alt;
+    margin-top: 36px;
+}
+
+.quienes-somos-tec__opt {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 96px;
+    gap: 20px;
+}
+
+.quienes-somos-tec__opt-item {
+    background-color: $color-gris-frio;
+    border-radius: 18px;
+    padding: 56px;
+    box-sizing: border-box;
+    min-height: 304px;
+
+    .quienes-somos-tec__opt-title {
+        @include head-medium;
+        color: $color-negro;
+    }
+
+    img {
+        margin-bottom: 36px;
+    }
+}
+
+
+.quienes-somos-cert {
+    max-width: $container-desktop;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: flex-start;
+}
+
+.quienes-somos-cert__header {
+    width: 692px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin: 0px;
+
+    .quienes-somos-cert__title {
+        @include head-large;
+
+    }
+
+    .quienes-somos-cert__text {
+        @include paragraph-xlarge;
+        margin-top: 64px;
+    }
+}
+
+.cert-container-logos {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 240px);
+    justify-content: space-between;
+
+    p {
+        font-size: $fs-p-xsmall;
+        color: $color-gris-oscuro;
+        padding: 38px 54px 38px 49px;
+        border-radius: 18px;
+        background-color: $color-gris-frio;
+        margin-top: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.quienes-somos-cert__footer {
+    width: 1404px;
+    height: 168px;
+    padding: 48px 56px 48px 56px;
+    background-color: $color-negro;
+    color: $color-blanco;
+    border-radius: 18px;
+    margin-top: 180px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.quienes-somos-cert__footer-inner {
+    width: 1282px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.foot-cert__text {
+    @include paragraph-xlarge;
+    max-width: 950px;
+}
+
+.text-lima {
+    color: $color-lima;
+}
+
+
+.quienes-somos-innova {
+    max-width: $container-desktop;
+    padding-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: flex-start;
+
+
+    .quienes-somos-innova__header {
+        width: 692px;
+        height: 264px;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+
+        .cert-title {
+            @include head-large;
+            color: $color-negro;
+            margin-bottom: 36px;
+        }
+
+        .cert-text {
+            @include paragraph-xlarge;
+            color: $color-texto-alt;
+            margin-bottom: 64px;
+        }
+
+        .quienes-somos-innova__btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+
+            .btn__blanco {
+                @extend .btn;
+                @include btn-blanco;
+                color: $color-negro;
+                border: 1px solid $color-negro;
+                width: 128px;
+                height: 52px;
+            }
+
+            .btn__lima {
+                gap: 18px;
+                width: 137px;
+                height: 52px;
+            }
+        }
+
+        .blog-container {
+            margin-top: 96px;
+        }
+    }
+
+}
+
+/* tablet */
+
+@media (max-width: $bp-tablet-main) {
+    .quienes-somos-hero__content {
+        width: 636px;
+        min-height: 176px;
+        margin-left: 48px;
+        margin-bottom: 110px;
+    }
+
+    .quienes-somos-hero__container2 {
+        width: 748px;
+        margin-top: 64px;
+        margin-left: 48px;
+    }
+
+    .quienes-somos-hero__text {
+        @include paragraph-large
+    }
+
+
+    .quienes-somos-tec__content {
+        width: 537px;
+    }
+
+
+    .quienes-somos-tec__text {
+        @include paragraph-large;
+        width: 100%;
+
+        .quienes-somos-tec__highlight {
+            width: 537px;
+        }
+    }
+
+    .quienes-somos-tec__cap {
+        margin-top: 64px;
+    }
+
+    .quienes-somos-tec__cap-title {
+        @include head-medium;
+    }
+
+    .quienes-somos-tec__cap-text {
+        @include paragraph-large;
+        margin-top: 30px;
+    }
+
+    .quienes-somos-tec__opt {
+        margin-top: 48px;
+        width: 100%;
+        height: auto;
+
+        .quienes-somos-tec__opt-item {
+            padding: 42px;
+
+
+            .quienes-somos-tec__opt-title {
+                @include head-xsmall;
+            }
+        }
+    }
+
+
+
+    .quienes-somos-cert {
+        height: auto;
+    }
+
+    .quienes-somos-cert__header {
+        width: 537px;
+
+        .quienes-somos-cert__title {
+            @include head-medium;
+
+        }
+
+        .quienes-somos-cert__text {
+            @include paragraph-large;
+            margin-top: 30px;
+        }
+    }
+
+    .cert-container-logos {
+        grid-template-columns: repeat(4, 200px);
+
+        p {
+            margin-top: 56px;
+            padding: 29px 32px;
+            width: 200px;
+            height: 80px;
+        }
+    }
+
+
+    .quienes-somos-cert__footer {
+        margin-top: 128px;
+        padding: 48px 42px 48px 42px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .foot-cert__text {
+        @include paragraph-large;
+        max-width: 680px;
+    }
+
+
+
+
+    .quienes-somos-innova {
+
+        .quienes-somos-innova__header {
+            width: 692px;
+
+            .cert-title {
+                @include head-medium;
+                color: $color-negro;
+                margin-bottom: 30px;
+            }
+
+            .cert-text {
+                @include paragraph-large;
+                color: $color-texto-alt;
+                margin-bottom: 36px;
+            }
+
+            .quienes-somos-innova__btns {
+
+                .btn__lima {
+                    gap: 12px;
+                }
+            }
+
+            .blog-container {
+                margin-top: 64px;
+            }
+        }
+    }
+}
+
+
+
+@media (max-width: $bp-mobile-main) {
+    /* mobile */
+
+
+    .quienes-somos-hero {
+        display: block;
+        background-repeat: repeat-y;
+        background-position: center top;
+        background-size: 100% 844px;
+        height: 1688px;
+        min-height: 844px;
+        overflow: hidden;
+
+        &:nth-of-type(1) {
+            display: flex;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 844px;
+            min-height: unset;
+            align-items: flex-end;
+        }
+
+        // Segundo hero: toggle de imagen en móvil
+        &:nth-of-type(2) {
+            position: relative;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: flex-start;
+
+            .quienes-somos-hero__container2 {
+                height: 100%;
+            }
+
+            .quienes-somos-hero__media-duplicate {
+                display: none;
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+
+            .quienes-somos-hero__view-toggle {
+                display: inline-flex;
+                position: absolute;
+                left: 20px;
+                bottom: 20px;
+                z-index: 4;
+                width: 52px;
+                height: 52px;
+                border: none;
+                border-radius: 26px;
+                background: rgba(255, 255, 255, 0.1);
+                box-shadow: 0 4px 8px rgba(29, 28, 27, 0.04);
+                backdrop-filter: blur(9px);
+                -webkit-backdrop-filter: blur(9px);
+                color: $color-blanco;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                padding: 0;
+            }
+
+            .quienes-somos-hero__container2 {
+                transition: opacity 0.4s ease;
+            }
+
+            &.is-media-mode {
+                .quienes-somos-hero__container2 {
+                    opacity: 0;
+                    pointer-events: none;
+                }
+
+                .quienes-somos-hero__media-duplicate {
+                    display: block;
+                }
+
+                .quienes-somos-hero__view-toggle-icon {
+                    display: none;
+                }
+
+                .quienes-somos-hero__view-toggle-text {
+                    display: inline-flex;
+                }
+            }
+        }
+    }
+
+
+    .quienes-somos-hero__content {
+        margin: auto 21px 160px 20px;
+        width: auto;
+
+    }
+
+    .quienes-somos-hero__title {
+        @include head-medium;
+        margin-bottom: 24px;
+    }
+
+
+    .quienes-somos-hero__container2 {
+        margin: 0;
+        max-width: 100%;
+        height: 50%;
+        padding: 64px 20px 20px;
+        border-radius: 0px;
+        background-color: rgba($color-blanco, 0.1);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+    }
+
+    .btn__lima {
+        margin-top: 36px;
+    }
+
+    .quienes-somos-tec {
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .quienes-somos-tec__text {
+        @include paragraph-large;
+        margin-top: 24px;
+
+        .quienes-somos-tec__highlight {
+            width: 100%;
+        }
+    }
+
+    .quienes-somos-tec__content {
+        width: 100%;
+        min-height: 432px;
+    }
+
+    .quienes-somos-tec__cap {
+        margin-top: 56px;
+    }
+
+    .quienes-somos-tec__cap-title {
+        @include head-medium;
+    }
+
+    .quienes-somos-tec__cap-text {
+        @include paragraph-large;
+        margin-top: 24px;
+    }
+
+    .quienes-somos-tec__opt {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 48px;
+        align-items: center;
+
+        .quienes-somos-tec__opt-item {
+            padding: 36px 42px;
+            max-width: 350px;
+            min-height: 210px;
+
+            img {
+                margin-bottom: 18px;
+            }
+        }
+    }
+
+
+
+    .quienes-somos-cert {
+        height: auto;
+    }
+
+    .quienes-somos-cert__header {
+        width: 100%;
+        max-width: 349px;
+
+        .quienes-somos-cert__text {
+            margin-top: 24px;
+            width: 100%;
+        }
+    }
+
+    .cert-container-logos {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+
+        p {
+            margin-top: 0;
+            font-size: 8.45px;
+            width: auto;
+            height: 67.6px;
+        }
+    }
+
+    .quienes-somos-cert__footer {
+        width: 100%;
+        height: auto;
+        padding: 36px;
+        box-sizing: border-box;
+        align-items: center;
+    }
+
+    .quienes-somos-cert__footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 36px; // ← espacio entre texto y botón
+        height: auto;
+        overflow: auto;
+    }
+
+    .foot-cert__text {
+        max-width: 250px;
+    }
+
+
+
+    .quienes-somos-innova {
+        height: auto;
+        align-items: center;
+
+        .quienes-somos-innova__header {
+            width: 100%;
+            height: auto;
+
+            .cert-title {
+                @include head-medium;
+                color: $color-negro;
+                margin-bottom: 24px;
+                width: 100%;
+            }
+
+            .cert-text {
+                @include paragraph-large;
+                color: $color-texto-alt;
+                margin-bottom: 36px;
+                width: 100%;
+            }
+
+            .quienes-somos-innova__btns {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .blog-container {
+                margin-top: 56px;
+            }
+
+        }
+    }
+}

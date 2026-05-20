@@ -1,0 +1,121 @@
+/* --- COMPONENTE REUTILIZABLE STICKY NAV PARA SECCIONES --- */
+/*
+  * CÓMO USAR EN UNA PÁGINA:
+  * 1. Envuelve todas tus secciones en un contenedor con la clase `.floating-nav-wrapper`.
+  * 2. Incluye `.floating-nav-sticky-container` con el `<nav>` dentro.
+  * 3. A las secciones añádeles `.floating-nav-section` junto con la clase de "container" y "contenedor-paddings" para su formato.
+  * 4. Asegúrate de añadir el js de "floating-nav.js" al final del archivo PHP de la página.
+  */
+
+.floating-nav-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.floating-nav-sticky-container {
+  position: sticky;
+  top: 50px;
+  /* Distancia respecto a la parte superior de la pantalla */
+  z-index: 100;
+  /* Flota por encima de las secciones */
+  pointer-events: none;
+  /* No corta clics fuera de la píldora central */
+  margin-top: 20px;
+
+  nav.floating-nav {
+    pointer-events: auto;
+    /* Permite clic en la botonera */
+    margin-bottom: 0;
+    padding: 0 !important;
+    padding-top: 20px !important;
+    display: flex;
+    /* Centrado extra */
+    justify-content: center;
+
+    .floating-nav__inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: $color-blanco;
+      border-radius: 999px;
+      padding: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      /* Sombra para destacar flotando */
+      margin-left: auto;
+      margin-right: auto;
+      width: fit-content;
+
+      .floating-nav-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 52px;
+        padding: 0 28px;
+        border-radius: 999px;
+        font-weight: 500;
+        text-decoration: none;
+        color: #222;
+        transition: all 0.3s ease;
+
+        /* Estilos de tipografía equivalentes a button-text o nav */
+        font-family: inherit;
+        font-size: 16px;
+
+        &:hover {
+          background-color: $color-gris-frio;
+        }
+
+        &.is-active {
+          /* Por defecto usa un color estándar, pero se puede pisar en el stylesheet de la página si necesario */
+          background-color: #7C877C; // Verde por defecto usado en cerramientos
+          color: #ffffff;
+        }
+      }
+    }
+  }
+}
+
+.floating-nav-section {
+  scroll-margin-top: 150px;
+  /* Margen para que el ancla no quede tras el sticky nav */
+}
+
+/* TABLET */
+@media (max-width: $bp-tablet-main) {
+  .floating-nav-sticky-container {
+    top: 50px;
+    margin-top: 20px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: $bp-mobile-main) {
+  .floating-nav-sticky-container {
+    top: 50px;
+    margin-top: 16px;
+    z-index: 100;
+
+    nav.floating-nav {
+      margin-bottom: 32px;
+      padding-top: 0;
+
+      .floating-nav__inner {
+        margin: 0;
+        height: 60px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+
+        .floating-nav-pill {
+          height: 38px;
+          padding: 0 16px;
+          font-size: 14px;
+          /* un poco más pequeño */
+        }
+      }
+    }
+  }
+
+  .floating-nav-section {
+    scroll-margin-top: 120px;
+  }
+}

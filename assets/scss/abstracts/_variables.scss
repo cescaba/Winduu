@@ -1,0 +1,60 @@
+// assets/scss/abstracts/_variables.scss
+
+// --- 01 BRAND COLORS ---
+$color-lima: #c1f945;
+$color-gris-claro: #eae5e0;
+$color-gris-medio: #cdc1b4;
+$color-gris-oscuro: #787460;
+$color-negro: #1a1a1a;
+$color-blanco: #ffffff;
+$color-gris-frio: #f9f8f6; // Background beige/grey
+$color-borde: #ececec; // Light border
+$color-texto-alt: #312f2d; // Alternative dark text
+$color-rosa: #9d84a3;
+$color-gris-texto: #6a6866;
+$color-taupe: #8C8378; // User requested text color for hover
+// --- 02 DIGITAL ---
+$color-alert: #fe4a49;
+
+// --- TIPOGRAFÍA (Configuración) ---
+$font-primary: "Inter Tight", sans-serif;
+$fw-light: 300;
+$fw-regular: 400;
+$fw-medium: 500;
+
+// --- TAMAÑOS HEAD ---
+$fs-h-xlarge: 96px;
+$fs-h-large: 48px;
+$fs-h-medium: 36px;
+$fs-h-small: 30px;
+$fs-h-xsmall: 24px;
+
+// --- TAMAÑOS PARAGRAPH ---
+$fs-p-xlarge: 24px;
+$fs-p-large: 18px;
+$fs-p-medium: 16px;
+$fs-p-small: 14px;
+$fs-p-xsmall: 12px;
+
+// --- OTROS ---
+$fs-btn: 18px;
+$fs-menu: 14px;
+$fs-detail: 14px;
+$fs-detail-small: 12px;
+
+// --- ANCHOS DE CONTENEDOR ---
+$container-desktop: 1404px;
+$container-tablet: 1098px;
+
+// --- BREAKPOINTS (Puntos de corte) ---
+$bp-desktop: 1424px;
+$bp-tablet: 1118px;
+$bp-mobile: 768px;
+
+
+$bp-mobile-main: 768px;
+$bp-tablet-main: 1194px;
+$bp-desktop-main: 1195px;
+$container-mobile-main: 100vw;
+$container-tablet-main: 1098px;
+$container-desktop-main: 1424px;

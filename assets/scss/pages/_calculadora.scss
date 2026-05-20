@@ -1,0 +1,836 @@
+// pages/_calculadora.scss
+
+$padding-pequeno-calculadora-escritorio: 36px;
+$padding-mediano-calculadora-escritorio: 96px;
+$padding-grande-calculadora-escritorio: 180px;
+
+$padding-pequeno-calculadora-tablet: 30px;
+$padding-mediano-calculadora-tablet: 64px;
+$padding-grande-calculadora-tablet: 128px;
+
+$padding-pequeno-calculadora-movil: 24px;
+$padding-mediano-calculadora-movil: 56px;
+$padding-grande-calculadora-movil: 96px;
+
+.calculator-page {
+    background-color: $color-blanco;
+
+    &__layout {
+        display: flex;
+        gap: 80px;
+        align-items: flex-start;
+    }
+
+    &__content {
+        flex-grow: 1;
+    }
+
+    &__title {
+        @include head-large;
+        //font-weight: 700; // Bold per Figma Head/Large often is
+        margin-top: 0;
+        padding-bottom: $padding-pequeno-calculadora-escritorio;
+        color: $color-negro;
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-medium;
+            padding-bottom: $padding-pequeno-calculadora-tablet;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-medium;
+        }
+
+
+    }
+
+    &__intro {
+        padding-bottom: $padding-grande-calculadora-escritorio;
+        max-width: 702px; // Match Figma width
+
+        p {
+            @include paragraph-xlarge;
+            color: $color-negro; // More contrast per Figma
+            padding-bottom: 24px;
+
+            &:last-child {
+                padding-bottom: 0;
+            }
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            padding-bottom: $padding-grande-calculadora-tablet;
+            max-width: 537px;
+
+            p {
+                @include paragraph-large;
+            }
+        }
+
+        @media (max-width: $bp-mobile) {
+            padding-bottom: $padding-grande-calculadora-movil;
+            max-width: 349px;
+
+            p {
+                @include paragraph-large;
+            }
+        }
+    }
+
+    &__subtitle {
+        @include head-large;
+        //font-weight: 700;
+        line-height: 1.25;
+        max-width: 1100px;
+        color: $color-negro;
+        margin: 0;
+
+        @media (min-width: ($bp-mobile + 1)) and (max-width: $bp-tablet-main) {
+            @include head-medium;
+            max-width: 800px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-medium;
+        }
+    }
+
+    /* Stepper Styles */
+    .calculator-stepper {
+        display: flex;
+        flex-direction: column;
+        gap: $padding-mediano-calculadora-escritorio;
+        padding-bottom: 48px;
+        position: sticky;
+        top: 81px;
+        z-index: 100;
+        background: rgba($color-blanco, 0.95);
+        backdrop-filter: blur(10px);
+
+        // Relleno blanco del hueco entre el stepper y el top del viewport
+        // Solo visible cuando JS añade .is-stuck (stepper realmente flotando)
+        &.is-stuck::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -100vh;
+            bottom: 100%;
+            background-color: $color-blanco;
+            pointer-events: none;
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            gap: $padding-mediano-calculadora-tablet;
+            padding-bottom: 48px;
+            width: 100%;
+        }
+
+        @media (max-width: $bp-mobile) {
+            top: 70px;
+            padding-bottom: 48px;
+            padding: 0;
+            gap: 20px;
+            width: 100%;
+            gap: $padding-mediano-calculadora-movil;
+            padding-bottom: 28px;
+        }
+    }
+
+    .calculator-stepper__steps {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 20px;
+        width: 100%;
+
+        @media (min-width: ($bp-mobile + 1)) and (max-width: $bp-tablet-main) {
+            gap: 14.37px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            gap: 10px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 36px;
+            // Breakout: rompe los 20px de padding del .container en ambos lados.
+            // width: 100% = ancho del padre (viewport - 40px). Con calc(100% + 40px)
+            // el elemento ocupa el viewport completo. box-sizing: border-box incluye
+            // el padding en ese ancho, evitando que se sume y desborde.
+            box-sizing: border-box;
+            width: calc(100% + 40px);
+            margin-left: -20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            min-width: 0;
+            scrollbar-width: none; // Firefox
+            -ms-overflow-style: none; // IE/Edge
+
+            &::-webkit-scrollbar {
+                display: none; // Chrome/Safari
+            }
+        }
+
+    }
+
+    .step-indicator {
+        box-sizing: border-box;
+        height: 80px;
+        flex: 1;
+        position: relative;
+        padding: 18px 24px;
+        background: $color-blanco;
+        border: 1px solid $color-borde;
+        border-radius: 12px;
+        @include head-xsmall;
+        color: $color-gris-oscuro;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        white-space: nowrap;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        min-width: 0;
+
+        @media (min-width: $bp-desktop) {
+            flex: 0 0 auto;
+
+            &:nth-child(1) {
+                width: 224px;
+            }
+
+            &:nth-child(2) {
+                width: 239px;
+            }
+
+            &:nth-child(3) {
+                width: 231px;
+            }
+
+            &:nth-child(4) {
+                width: 269px;
+            }
+
+            &:nth-child(5) {
+                width: 361px;
+            }
+        }
+
+        @media (max-width: 1300px) {
+            @include paragraph-small;
+            height: 60px;
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            @include paragraph-small;
+            height: 60px;
+            padding: 10px 12px;
+            flex: 1;
+            white-space: nowrap;
+            overflow: visible;
+        }
+
+        @media (max-width: $bp-mobile) {
+            flex: 0 0 auto;
+            min-width: 158px;
+            height: 52px;
+            padding: 10px 12px;
+            border-radius: 12px;
+        }
+
+
+        &.active {
+            background: $color-negro;
+            color: $color-blanco;
+            border-color: $color-negro;
+            // font-weight: 500;
+        }
+
+        &.error {
+            background: rgba($color-alert, 0.05);
+            color: $color-alert;
+            border: 1px solid rgba($color-alert, 0.2);
+        }
+
+        .error-msg {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 100%;
+            @include paragraph-xsmall;
+            text-align: center;
+            display: none;
+            color: $color-alert;
+            font-weight: 400;
+        }
+
+        &.error .error-msg {
+            display: block;
+        }
+    }
+
+    /* Calculator Sections */
+    .calculator-section {
+        scroll-margin-top: 274px;
+        opacity: 0.5;
+        transition: opacity 0.6s ease;
+        padding-bottom: $padding-grande-calculadora-escritorio;
+
+        &.enabled {
+            opacity: 0.5;
+        }
+
+        &.active {
+            opacity: 1;
+        }
+
+        &.results-area {
+            padding-bottom: 0;
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            padding-bottom: $padding-grande-calculadora-tablet;
+
+            &.results-area {
+                padding-bottom: 0;
+            }
+        }
+
+        @media (max-width: $bp-mobile) {
+            padding-bottom: $padding-grande-calculadora-movil;
+
+            &.results-area {
+                padding-bottom: 0;
+            }
+        }
+    }
+
+    .section-title {
+        @include head-medium;
+        //font-weight: 500;
+        padding-bottom: $padding-mediano-calculadora-escritorio;
+        letter-spacing: -0.5px;
+        color: $color-negro;
+
+        &.title-surface {
+            padding-bottom: $padding-pequeno-calculadora-escritorio;
+
+            @media (min-width: ($bp-mobile + 1)) and (max-width: $bp-tablet-main) {
+                padding-bottom: $padding-pequeno-calculadora-tablet;
+            }
+
+            @media (max-width: $bp-mobile) {
+                padding-bottom: $padding-pequeno-calculadora-movil;
+            }
+
+
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-xsmall;
+            padding-bottom: $padding-mediano-calculadora-tablet;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-xsmall;
+            padding-bottom: $padding-mediano-calculadora-movil;
+        }
+    }
+
+
+    .section-subtitle {
+        @include paragraph-xlarge;
+        color: $color-texto-alt;
+        padding-bottom: $padding-mediano-calculadora-escritorio;
+        display: block;
+        max-width: 100%;
+        line-height: 1.5;
+
+        @media (max-width: $bp-tablet-main) {
+            @include paragraph-large;
+            padding-bottom: $padding-mediano-calculadora-tablet;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include paragraph-small;
+            padding-bottom: $padding-mediano-calculadora-movil;
+        }
+
+
+        .subtitle-break {
+            display: block;
+            height: 0;
+
+            @media (max-width: $bp-mobile) {
+                height: 22px;
+            }
+        }
+
+        .results-area & {
+            padding-bottom: 60px;
+        }
+
+        &.result-total {
+            padding-bottom: 60px;
+
+            @media (max-width: $bp-tablet-main) {
+                padding-bottom: $padding-mediano-calculadora-tablet;
+            }
+
+            @media (max-width: $bp-mobile) {
+                padding-bottom: $padding-mediano-calculadora-movil;
+            }
+        }
+    }
+
+    /* Button Grid */
+    .option-grid {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+
+        @media (max-width: $bp-tablet-main) {
+            gap: 24px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            gap: 20px;
+        }
+    }
+
+    .pill-btn {
+        padding: 30px 48px;
+        width: 336px;
+        max-width: 100%;
+        height: 140px;
+        border-radius: 100px;
+        border: none;
+        background: $color-gris-frio;
+        @include head-small;
+        font-weight: 400;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: $color-negro;
+
+
+        &:hover {
+            background: $color-gris-claro;
+            color: $color-taupe;
+        }
+
+        &.active {
+            background: $color-lima;
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-xsmall;
+            width: 230px; // Default for tablet-compatible range
+            height: 104px;
+            padding: 0 20px;
+
+            @media (min-width: ($bp-mobile + 1)) {
+                width: 257px;
+            }
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-xsmall;
+            height: 104px;
+            min-width: 100%;
+        }
+    }
+
+    /* Specific styles for Isolation Section */
+    .isolation-grid {
+        @media (min-width: ($bp-mobile + 1)) and (max-width: $bp-tablet-main) {
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 23px;
+            width: 100%;
+        }
+
+        @media (max-width: $bp-mobile) {
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .option-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 36px;
+
+            @media (max-width: $bp-tablet-main) {
+                @media (min-width: ($bp-mobile + 1)) {
+                    align-items: flex-start;
+                }
+            }
+
+            @media (max-width: $bp-mobile) {
+                width: 100%;
+                gap: 24px;
+            }
+
+            &.active .pill-label {
+                color: $color-negro;
+            }
+        }
+
+        .pill-btn {
+            min-width: 260px;
+
+            @media (max-width: $bp-tablet-main) {
+                width: 230px;
+                min-width: 230px;
+                @include head-xsmall;
+                white-space: nowrap;
+            }
+
+            @media (max-width: $bp-mobile) {
+                min-width: 100%;
+                width: 100%;
+                white-space: normal;
+            }
+        }
+    }
+
+    .pill-label {
+        @include paragraph-large;
+        font-weight: 400;
+        color: $color-gris-oscuro;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding-left: 20px;
+
+        @media (max-width: $bp-tablet-main) {
+            @media (min-width: ($bp-mobile + 1)) {
+                @include paragraph-large;
+                padding-left: 0;
+                text-align: left;
+                text-transform: none;
+                left: 4px;
+                align-self: baseline;
+                margin-left: 32px;
+            }
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include paragraph-small;
+        }
+    }
+
+    /* Inputs */
+    .input-group {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+
+        @media (max-width: $bp-mobile) {
+            gap: 36px;
+        }
+    }
+
+    .input-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        @include head-medium;
+        font-weight: 400;
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-xsmall;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-xsmall;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 20px;
+
+            .calc-input {
+                @include head-xsmall;
+                width: 100%;
+            }
+        }
+    }
+
+    .calc-input {
+        width: 336px;
+        max-width: 100%;
+        height: 140px;
+        border-radius: 100px;
+        border: 1px solid $color-negro;
+        padding: 0 30px;
+        text-align: center;
+        @include head-medium;
+        line-height: 140px;
+        outline: none;
+        transition: all 0.3s;
+        background: $color-blanco;
+        color: $color-texto-alt;
+
+        &::placeholder {
+            color: $color-negro;
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-xsmall;
+            width: 257px;
+            height: 104px;
+            line-height: 104px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            height: 104px;
+            line-height: 104px;
+            width: 100%;
+        }
+    }
+
+    .input-separator {
+        @include head-medium;
+        color: $color-negro;
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-xsmall;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-xsmall;
+            width: 100%;
+            text-align: center;
+            margin: 0;
+        }
+
+
+    }
+
+    .calc-result-pill {
+        height: 140px;
+        width: 336px;
+        max-width: 100%;
+        padding: 0 30px;
+        background: $color-gris-frio;
+        border-radius: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        // font-weight: 500;
+        @include head-medium;
+        text-align: center;
+        transition: all 0.3s;
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-xsmall;
+            height: 104px;
+            line-height: 104px;
+            width: 257px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-xsmall;
+            height: 104px;
+            min-width: 100%;
+        }
+
+        &.active {
+            background: $color-lima;
+        }
+    }
+
+    .results-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        align-items: center;
+
+        @media (min-width: 1025px) {
+            grid-template-columns: 1.2fr 336px 336px;
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            grid-template-columns: 1fr 257px 257px;
+            gap: 23px;
+        }
+
+        @media (max-width: $bp-mobile) {
+            grid-template-columns: 1fr 1fr;
+            text-align: left;
+            row-gap: 48px;
+            gap: 0px 10px;
+        }
+    }
+
+    .results-row {
+        display: contents;
+
+        div:first-child:empty {
+            @media (max-width: $bp-mobile) {
+                display: none;
+            }
+        }
+    }
+
+    .results-label {
+        @include head-medium;
+        font-weight: 400;
+        color: $color-negro;
+        //padding-right: 40px;
+
+        @media (max-width: $bp-tablet-main) {
+            @include head-xsmall;
+            padding-right: 20px;
+            white-space: normal;
+            overflow-wrap: break-word;
+
+            &:not(:first-child) {
+                text-align: center;
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-xsmall;
+            padding-right: 0;
+            white-space: normal;
+
+            // This targets "Ahorro..." and "Reducción..." because they are the first child of their results-row
+            &:first-child {
+                grid-column: 1 / -1;
+                font-size: 20px;
+                text-align: left;
+                padding-bottom: $padding-pequeno-calculadora-movil;
+                margin-top: 36px;
+            }
+
+            // This targets "Anual" because it follows an empty div (which is the first child)
+            &:not(:first-child) {
+                width: 170px;
+                height: 104px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                justify-self: center;
+            }
+        }
+    }
+
+    .result-value-box {
+        background: $color-gris-frio;
+        height: 140px;
+        border-radius: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        //font-weight: 500;
+        @include head-medium;
+        transition: all 0.3s;
+        color: $color-negro;
+
+        @media (max-width: $bp-tablet-main) {
+            height: 104px;
+            width: 257px;
+            @include head-xsmall;
+        }
+
+        @media (max-width: $bp-mobile) {
+            height: 104px;
+            width: 170px;
+            justify-self: center;
+            @include head-xsmall;
+        }
+
+
+
+        &.active {
+            background: $color-lima;
+        }
+    }
+
+    .projection-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 140px;
+        border: 1px solid $color-gris-oscuro;
+        border-radius: 100px;
+        padding: 0 30px;
+        gap: 10px;
+        @include head-medium;
+
+        @media (max-width: $bp-tablet-main) {
+            height: 104px;
+            width: 257px;
+            @include head-xsmall;
+        }
+
+        @media (max-width: $bp-mobile) {
+            @include head-xsmall;
+            height: 104px;
+            padding-bottom: 0;
+            width: 170px;
+            justify-self: center;
+            padding: 0 15px;
+            gap: 5px;
+        }
+
+
+        input {
+            border: none;
+            background: transparent;
+            width: 45px;
+            text-align: center;
+            @include head-medium;
+            outline: none;
+            font-family: inherit;
+            color: $color-negro;
+
+            @media (max-width: $bp-tablet-main) {
+                @include head-xsmall;
+                width: 35px;
+            }
+
+            @media (max-width: $bp-mobile) {
+                width: 40px;
+                padding: 0;
+            }
+        }
+    }
+
+    // Media Queries
+    @media (max-width: $bp-tablet-main) {
+        .calculator-page {
+            &__layout {
+                flex-direction: column;
+                gap: 60px;
+            }
+        }
+
+        &__content {
+            width: 100%; // Con align-items:flex-start en layout column, __content toma ancho intrínseco sin esto
+        }
+    }
+
+    @media (max-width: $bp-mobile) {
+
+        &__layout {
+            gap: 56px;
+        }
+
+        &__title {
+            @include head-medium;
+            //font-weight: 700;
+            line-height: 44px;
+            padding-bottom: $padding-pequeno-calculadora-movil;
+            max-width: 240px;
+        }
+    }
+}

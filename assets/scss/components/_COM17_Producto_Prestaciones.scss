@@ -1,0 +1,209 @@
+.COM17_Producto_Prestaciones {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background: $color-blanco;
+
+  &__header {
+    max-width: 692px;
+    margin-bottom: 96px;
+  }
+
+  &__title {
+    margin: 0;
+    @include head-large;
+    color: $color-negro;
+  }
+
+  &__intro {
+    margin: 36px 0 0;
+    @include paragraph-xlarge;
+    color: $color-texto-alt;
+    max-width: 920px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 240px);
+    justify-content: space-between;
+    column-gap: 0;
+    row-gap: 45px;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__metric-box {
+    background: $color-gris-frio;
+    border-radius: 18px;
+    min-height: 168px;
+    padding: 46px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 36px;
+  }
+
+  &__metric-label {
+    margin: 0;
+    @include detail-text-small;
+    color: $color-gris-oscuro;
+  }
+
+  &__metric-value {
+    margin: 0;
+    @include head-medium;
+    color: $color-negro;
+  }
+
+  &__description {
+    margin: 18px 0 0;
+    @include paragraph-large;
+    color: $color-texto-alt;
+  }
+
+  &__cta {
+    margin-top: 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: $color-gris-medio;
+    @include detail-text-small;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-negro;
+    }
+  }
+
+  @media (max-width: 1330px) and (min-width: ($bp-tablet-main + 1)) {
+    &__grid {
+      grid-template-columns: repeat(auto-fit, 200px);
+    }
+
+    &__metric-value {
+      @include head-xsmall;
+    }
+
+    &__description {
+      @include paragraph-small;
+      color: $color-texto-alt;
+    }
+
+    &__metric-box {
+      border-radius: 12px;
+      min-height: 136px;
+      padding: 30px 0px;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: $bp-tablet-main) and (min-width: ($bp-mobile-main + 1)) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    &__header {
+      max-width: 520px;
+      margin-bottom: 64px;
+    }
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__intro {
+      margin-top: 30px;
+      @include paragraph-large;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(auto-fit, 200px);
+    }
+
+    &__metric-box {
+      border-radius: 12px;
+      min-height: 136px;
+      padding: 30px 0px;
+      gap: 24px;
+    }
+
+    &__metric-value {
+      @include head-xsmall;
+    }
+
+    &__description {
+      @include paragraph-small;
+    }
+
+    &__cta {
+      margin-top: 14px;
+    }
+
+  }
+
+  @media (max-width: $bp-mobile-main) {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    .espacio-arriba-producto-movil {
+      min-height: 72px;
+    }
+
+    &__header {
+      margin-bottom: 56px;
+      max-width: 100%;
+    }
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__intro {
+      margin-top: 24px;
+      @include paragraph-large;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+      row-gap: 36px;
+    }
+
+    &__metric-box {
+      min-height: 108px;
+      border-radius: 12px;
+      padding: 27px 0px;
+      gap: 8px;
+    }
+
+    &__metric-value {
+      @include head-xsmall;
+    }
+
+    &__metric-label {
+      font-size: 8px;
+      line-height: 14px;
+      letter-spacing: 8%;
+    }
+
+    &__description {
+      margin-top: 24px;
+      @include paragraph-small;
+    }
+
+  }
+}
+
+  @media (max-width: $bp-mobile-main) {
+
+    .espacio-arriba-producto-movil {
+      min-height: 72px;
+    }
+  }

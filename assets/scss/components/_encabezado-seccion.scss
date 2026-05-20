@@ -1,0 +1,54 @@
+.encabezado-seccion {
+  max-width: var(--titulo-seccion-max-width, var(--encabezado-seccion-subtitle-max-width, 702px));
+  padding-bottom: 96px;
+}
+
+.titulo-seccion {
+  @include head-large;
+  color: $color-negro;
+  margin: 0 0 36px;
+  max-width: var(--titulo-seccion-max-width);
+}
+
+.subtitulo-seccion {
+  @include paragraph-xlarge;
+  color: $color-texto-alt;
+  margin: 0;
+  max-width: var(--encabezado-seccion-subtitle-max-width);
+}
+
+@media (max-width: 1194px) {
+  .encabezado-seccion {
+    max-width: var(--titulo-seccion-max-width-tablet, var(--encabezado-seccion-subtitle-max-width-tablet, 537px));
+    padding-bottom: 64px;
+  }
+
+  .titulo-seccion {
+    @include head-medium;
+    margin: 0 0 30px;
+    max-width: var(--titulo-seccion-max-width-tablet);
+  }
+
+  .subtitulo-seccion {
+    @include paragraph-large;
+    max-width: var(--encabezado-seccion-subtitle-max-width-tablet);
+  }
+}
+
+@media (max-width: 886px) {
+  .encabezado-seccion {
+    max-width: 100%;
+    padding-bottom: 56px;
+  }
+
+  .titulo-seccion {
+    @include head-medium;
+    margin: 0 0 24px;
+    //padding-right: 100px;
+    max-width: var(--titulo-seccion-max-width-mobile);
+  }
+
+  .subtitulo-seccion {
+    max-width: var(--encabezado-seccion-subtitle-max-width-mobile);
+  }
+}

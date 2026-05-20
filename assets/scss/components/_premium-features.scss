@@ -1,0 +1,140 @@
+.premium-features {
+  padding: 180px 0;
+  background-color: #efefef;
+
+  &__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: clamp(20px, 2.5vw, 40px);
+    row-gap: 24px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-inline: 0;
+    margin-bottom: 200px;
+  }
+
+  &__intro-text {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  &__intro-title {
+    @include head-large;
+    color: $color-negro;
+    margin: 0;
+  }
+
+  &__intro-description {
+    @include paragraph-xlarge;
+    margin-top: 24px;
+    max-width: 100%;
+  }
+
+  &__intro-media {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__intro--no-media,
+  &__intro--no-text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .premium-features {
+    padding: 96px 0;
+
+    &__intro {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-inline: 0;
+      margin-bottom: 200px;
+    }
+
+    &__intro-text {
+      max-width: 100%;
+    }
+
+    &__intro-title {
+      @include head-medium;
+    }
+
+    &__intro-description {
+      @include paragraph-large;
+      margin-top: 0;
+      max-width: 100%;
+    }
+
+    &__intro-media {
+      aspect-ratio: 4 / 3;
+
+      img {
+        height: 100%;
+      }
+    }
+  }
+}
+
+@media (min-width: 1022px) and (max-width: #{$bp-desktop - 1px}) {
+  .premium-features {
+    padding: 128px 0;
+
+    &__intro {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: 32px;
+      margin-bottom: 200px;
+    }
+
+    &__intro-media {
+      aspect-ratio: 16 / 9;
+
+      img {
+        height: 100%;
+      }
+    }
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1022px) {
+  .premium-features {
+    &__intro {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-inline: 0;
+      margin-bottom: 200px;
+    }
+
+    &__intro-text {
+      max-width: 100%;
+    }
+
+    &__intro-description {
+      max-width: 100%;
+    }
+
+    &__intro-media {
+      aspect-ratio: 16 / 10;
+
+      img {
+        height: 100%;
+      }
+    }
+  }
+}

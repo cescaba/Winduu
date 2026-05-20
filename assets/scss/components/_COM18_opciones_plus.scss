@@ -1,0 +1,251 @@
+.COM18_opciones_plus {
+  --com18-item-min-height: 211px;
+  --com18-item-active-min-height: 308px;
+  padding-top:90px;
+  padding-bottom: 90px;
+  background: $color-blanco;
+
+  &__header {
+    max-width: 692px;
+    margin-bottom: 96px;
+  }
+
+  &__title {
+    margin: 0;
+    @include head-large;
+    color: $color-negro;
+  }
+
+  &__description {
+    margin: 36px 0 0;
+    @include paragraph-xlarge;
+    color: $color-texto-alt;
+  }
+
+  &__cards {
+    display: flex;
+    gap: 19px;
+    align-items: flex-start;
+  }
+
+  &__item {
+    flex: 1 1 0;
+    align-self: flex-start;
+    min-width: 0;
+    min-height: var(--com18-item-min-height);
+    border: 1px solid $color-borde;
+    border-radius: 18px;
+    background: $color-blanco;
+    transition: min-height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+
+    &.is-active {
+      min-height: var(--com18-item-active-min-height);
+      background: $color-negro;
+      border-color: $color-negro;
+
+      .COM18_opciones_plus__item-title,
+      .COM18_opciones_plus__details,
+      .COM18_opciones_plus__icon {
+        color: $color-lima;
+      }
+
+      .COM18_opciones_plus__excerpt {
+        color: #dcff8b;
+      }
+.COM18_opciones_plus__icon {
+  display:none;
+}
+      .COM18_opciones_plus__details {
+        max-height: 220px;
+        opacity: 1;
+        margin-top: 12px;
+      }
+    }
+
+    &:not(.is-active) {
+      min-height: var(--com18-item-min-height);
+    }
+  }
+
+  &__card {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    border: 0;
+    padding: 36px 42px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+        display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__item-title {
+    margin: 0;
+    @include head-medium;
+    color: $color-negro;
+    transition: color 0.3s ease;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: $color-negro;
+    transition: color 0.3s ease;
+  }
+
+  &__excerpt {
+    margin: 12px 0 0;
+    @include paragraph-large;
+    color: #A9A8A7;
+    transition: color 0.3s ease;
+    max-width: 205px;
+  }
+
+  &__details {
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    @include paragraph-large;
+    color: $color-lima;
+    transition: max-height 0.3s ease, margin-top 0.3s ease, opacity 0.25s ease;
+  }
+
+  &__cards.has-active {
+    .COM18_opciones_plus__item:not(.is-active) {
+      .COM18_opciones_plus__item-title,
+      .COM18_opciones_plus__icon {
+        color: #6A6866;
+      }
+    }
+  }
+
+  &__cards:not(.has-active) {
+    .COM18_opciones_plus__item-title,
+    .COM18_opciones_plus__icon {
+      color: $color-negro;
+    }
+  }
+
+  @media (max-width: $bp-tablet-main) and (min-width: ($bp-mobile-main + 1)) {
+    --com18-item-min-height: 138px;
+    --com18-item-active-min-height: 190px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    &__header {
+      margin-bottom: 64px;
+    }
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__description {
+      margin-top: 30px;
+      @include paragraph-large;
+    }
+
+    &__cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 23px;
+      overflow: visible;
+      padding-bottom: 0;
+    }
+
+    &__item {
+      min-width: 0;
+      border-radius: 12px;
+      &.is-active {
+        .COM18_opciones_plus__details {
+        margin-top: 8px;
+        }
+      }
+    }
+
+    &__card {
+      padding: 24px 20px;
+    }
+
+    &__item-title {
+      @include head-xsmall;
+    }
+&__excerpt{
+  max-width: 217px;
+  margin: 14.42px 0 0;
+}
+    &__excerpt,
+    &__details {
+      @include paragraph-small;
+    }
+  }
+
+  @media (max-width: $bp-mobile-main) {
+    --com18-item-min-height: 138.42px;
+    --com18-item-active-min-height: 190.42px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    &__title {
+      @include head-medium;
+    }
+    &__header {
+      margin-bottom: 56px;
+    }
+    &__item-title {
+      @include head-xsmall;
+    }
+        
+        &__excerpt,
+    &__details {
+      @include paragraph-small;
+      max-width: 256.29px;
+    }
+    &__cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    &__item {
+      flex: none;
+      width: 100%;
+      border-radius: 12px;
+      &.is-active {
+        .COM18_opciones_plus__details {
+        margin-top: 8px;
+        }
+      }
+    }
+
+    &__card {
+      padding: 23px 20px;
+    }
+
+    &__icon {
+      width: 30px;
+      height: 30px;
+    }
+
+    &__description {
+      @include paragraph-large;
+      margin: 24px 0 0;
+    }
+    &__excerpt{
+      margin: 14.42px 0 0;
+    }
+    
+  }
+}

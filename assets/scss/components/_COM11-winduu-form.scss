@@ -1,0 +1,452 @@
+    .com-winduu-form__form .winduu-file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .com-winduu-form__form .winduu-file__input {
+    position: absolute;
+    opacity: 0;
+    width:0px !important;
+    pointer-events: none;
+  }
+
+  .com-winduu-form__form .winduu-file__button {
+    cursor: pointer;
+    background-color: $color-negro;
+    color: $color-blanco;
+    padding: 16px 30px;
+    border-radius: 26px;
+    @include button-text;
+
+  }
+    .com-winduu-form__form .btn-formulario {
+    margin-top: 54px;
+    width: 407px;
+    border-radius: 26px;
+    border: 0px;
+    padding: 16px 30px;
+    text-align: left;
+    background-color: $color-lima;
+    color: $color-negro;
+  }
+
+  .com-winduu-form__form .btn-formulario:hover {
+    background-color: #7FB502;
+  }
+
+  .com-winduu-form__form .winduu-select__option {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 15px 42px;
+    cursor: pointer;
+  }
+  .com-winduu-form__form .winduu-select__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 42px;
+    border-bottom: 1px solid $color-negro;
+  }
+  .com-winduu-form__form .winduu-select__panel {
+    position: absolute;
+    left: -42px;
+    right: 0;
+    top: 0;
+    width: calc(100% + 84px);
+    background: $color-blanco;
+    border: 1px solid $color-negro;
+    border-radius: 16px;
+    overflow: hidden;
+    z-index: 20;
+    display: none;
+  }
+.com-winduu-form {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  display: flex;
+  gap: 162px;
+
+  &__header {
+    flex: 0 0 320px;
+    width: 320px;
+  }
+
+  &__title {
+    @include head-large;
+    color: $color-negro;
+  }
+
+  &__subtitle {
+    @include paragraph-large;
+    color: $color-texto-alt;
+    margin-top: 36px;
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 18px;
+  }
+
+  &__form {
+    display: grid;
+    gap: 42px;
+  }
+
+  .com-winduu-form__form input,
+  .com-winduu-form__form select,
+  .com-winduu-form__form textarea {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .com-winduu-form__form textarea {
+    margin-bottom: 22px;
+  }
+
+  .com-winduu-form__form .winduu-select {
+    position: relative;
+  }
+
+  .com-winduu-form__form .winduu-select select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .com-winduu-form__form .winduu-select__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-bottom: 1px solid $color-gris-claro;
+    background-color: transparent;
+    padding: 22px 0px 16px 0;
+    color: $color-negro;
+    @include button-text;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .com-winduu-form__form .winduu-select__trigger::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: $color-gris-medio;
+    -webkit-mask: url("assets/icons/arrow-select-form.svg") no-repeat center;
+    -webkit-mask-size: 12px 12px;
+    mask: url("assets/icons/arrow-select-form.svg") no-repeat center;
+    mask-size: 12px 12px;
+    flex: 0 0 12px;
+  }
+
+  .com-winduu-form__form .winduu-select__trigger:focus,
+  .com-winduu-form__form .winduu-select__trigger:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .com-winduu-form__form .winduu-select--empty .winduu-select__trigger {
+    color: #A9A8A7;
+  }
+
+
+  .com-winduu-form__form .winduu-select.is-open .winduu-select__panel {
+    display: block;
+  }
+
+
+
+  .com-winduu-form__form .winduu-select__title {
+    @include detail-text-small;
+    text-transform: uppercase;
+    color: $color-gris-oscuro;
+  }
+
+  .com-winduu-form__form .winduu-select__close {
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .com-winduu-form__form .winduu-select__close::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: $color-negro;
+    -webkit-mask: url("assets/icons/x_select_form.svg") no-repeat center;
+    -webkit-mask-size: 13px 13px;
+    mask: url("assets/icons/x_select_form.svg") no-repeat center;
+    mask-size: 13px 13px;
+  }
+
+  .com-winduu-form__form .winduu-select__list {
+    display: grid;
+  }
+
+
+
+  .com-winduu-form__form .winduu-select__option:hover,
+  .com-winduu-form__form .winduu-select__option.is-selected {
+    background: #DCFF8B;
+  }
+
+  .com-winduu-form__form .winduu-select__option:hover {
+    color: #7FB502;
+  }
+
+  .com-winduu-form__form button {
+    cursor: pointer;
+  }
+
+
+
+
+
+
+  .winduu-file span {
+    color: #A9A8A7;
+  }
+
+  .com-winduu-form__form .winduu-file__button:hover {
+    color: $color-lima;
+
+  }
+
+  .com-winduu-form__form .winduu-file__clear {
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    display: none;
+  }
+
+  .com-winduu-form__form .winduu-file__clear.is-visible {
+    display: inline-block;
+  }
+
+  .com-winduu-form__form .winduu-file__clear::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: $color-gris-medio;
+    -webkit-mask: url("assets/icons/remove-form.svg") no-repeat center;
+    -webkit-mask-size: 16px 16px;
+    mask: url("assets/icons/remove-form.svg") no-repeat center;
+    mask-size: 16px 16px;
+  }
+
+  .com-winduu-form__form .winduu-file__clear:disabled {
+    opacity: .3;
+    cursor: default;
+  }
+
+  .tu-alerta-ok {
+    margin-top: 8px;
+  }
+}
+
+.com-winduu-form {
+  .winduu-field {
+    position: relative;
+  }
+
+  .winduu-field input[type="text"],
+  .winduu-field input[type="email"],
+  .winduu-field textarea,
+  .winduu-field select {
+    border: none;
+    border-bottom: 1px solid $color-gris-claro;
+    background-color: transparent;
+    color: $color-negro;
+    @include button-text;
+    padding: 22px 0px 16px 0;
+    outline: none;
+  }
+
+  .winduu-field input[type="text"]::placeholder,
+  .winduu-field input[type="email"]::placeholder,
+  .winduu-field textarea::placeholder {
+    color: #A9A8A7;
+    @include button-text;
+  }
+
+  .winduu-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 34px;
+  }
+
+  .winduu-field__label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    @include detail-text-small;
+    text-transform: uppercase;
+    color: #A9A8A7;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+  }
+
+  .winduu-field__clear {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: none;
+    background: transparent url("assets/icons/remove-form.svg") no-repeat center;
+    background-size: 16px 16px;
+    color: transparent;
+    display: grid;
+    place-items: center;
+    font-size: 0;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+
+  .winduu-field input[type="text"]:not(:placeholder-shown)+.winduu-field__label,
+  .winduu-field input[type="email"]:not(:placeholder-shown)+.winduu-field__label,
+  .winduu-field textarea:not(:placeholder-shown)+.winduu-field__label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .winduu-field input[type="text"]:focus+.winduu-field__label,
+  .winduu-field input[type="email"]:focus+.winduu-field__label,
+  .winduu-field textarea:focus+.winduu-field__label {
+    color: #787460;
+  }
+
+  .winduu-field input[type="text"]:not(:placeholder-shown),
+  .winduu-field input[type="email"]:not(:placeholder-shown),
+  .winduu-field textarea:not(:placeholder-shown) {
+    border-bottom-color: #787460;
+  }
+
+  .winduu-field input[type="text"]:not(:placeholder-shown)+.winduu-field__label+.winduu-field__clear,
+  .winduu-field input[type="email"]:not(:placeholder-shown)+.winduu-field__label+.winduu-field__clear,
+  .winduu-field textarea:not(:placeholder-shown)+.winduu-field__label+.winduu-field__clear {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 1194px) {
+  .com-winduu-form {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    gap: 109px;
+
+    &__title {
+      @include head-medium;
+      color: $color-negro;
+    }
+
+    &__subtitle {
+      @include paragraph-large;
+      margin-top: 30px;
+    }
+
+    &__form .winduu-select {
+      &__panel {
+        left: -21px;
+        width: calc(100% + 42px);
+      }
+
+      &__header {
+        padding: 17px 17px 17px 21px;
+      }
+
+      &__option {
+        padding: 15px 21px;
+      }
+    }
+  }
+
+}
+
+@media (max-width: 1017px) {
+  .com-winduu-form {
+    gap: 50px;
+
+    &__body {
+      padding-right: 20px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .com-winduu-form {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    gap: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    &__header{
+    -webkit-flex: 0;
+    flex:0;
+    }
+    &__title {
+      @include head-medium;
+      color: $color-negro;
+    }
+    &__subtitle {
+      @include paragraph-large;
+      margin-top: 24px;
+    }
+    &__body {
+      padding-right: 0px;
+      width:100%;
+      padding-top: 0;
+    }
+
+    &__form{
+      gap:34px;
+    }
+     &__form .winduu-select {
+      &__panel {
+        left: -10px;
+        width: calc(100% + 20px);
+      }
+
+      &__header {
+        padding: 17px 13px 13px 10px;
+      }
+
+      &__option {
+        padding: 15px 10px;
+      }
+    }
+    &__form .winduu-file{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap:18px;
+    }
+    &__form .btn-formulario{
+     width: 350px;
+     margin-top:30px;
+    }
+  }
+}

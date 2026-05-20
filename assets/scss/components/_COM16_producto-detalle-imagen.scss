@@ -1,0 +1,337 @@
+.COM16-producto-detalle-imagen {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background: $color-blanco;
+
+  &__header {
+    margin-bottom: 96px;
+  }
+
+  &__title {
+    @include head-large;
+    color: $color-negro;
+    margin: 0;
+    max-width: 780px;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 931px minmax(0, 1fr);
+    gap: 19px;
+    align-items: stretch;
+  }
+
+  &__visual {
+    position: relative;
+    width: 931px;
+    height: 889px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #f3f3f3;
+    min-height: 0;
+  }
+
+  &__scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+
+    &.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 0;
+      height: 100%;
+    }
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 0;
+    display: block;
+  }
+
+  &__points-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__point {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: $color-blanco;
+    color: $color-gris-medio;
+    @include detail-text-small;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      transform: translate(-50%, -50%);
+    }
+
+    &.is-active {
+      background: $color-negro;
+      color: $color-lima;
+    }
+  }
+
+  &__tabs {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    z-index: 3;
+    display: inline-flex;
+    gap: 8px;
+    padding: 0;
+  }
+
+  &__tab {
+    border: 0;
+    cursor: pointer;
+    border-radius: 12px;
+    padding: 16px 30px;
+    @include button-text;
+    color: $color-blanco;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0px 4px 8px rgba(29, 28, 27, 0.04);
+    backdrop-filter: blur(9px);
+    transition: color 0.2s ease, background 0.2s ease;
+
+    &.is-active {
+      color: $color-lima;
+      background: $color-negro;
+    }
+  }
+
+  &__details {
+    height: 889px;
+    min-height: 889px;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 19px;
+  }
+
+  &__detail-card,
+  &__zoom {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #F9F8F6;
+  }
+
+  &__detail-card {
+    padding: 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  &__detail-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  &__detail-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: $color-negro;
+    color: $color-lima;
+    @include detail-text-small;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+  }
+
+  &__detail-title {
+    margin: 0;
+    color: $color-gris-oscuro;
+    @include detail-text-small;
+    text-transform: uppercase;
+  }
+
+  &__detail-description {
+    margin: 0;
+    color: $color-negro;
+    @include paragraph-large;
+  }
+
+  &__zoom-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 1404px) and (min-width: ($bp-tablet-main + 1)) {
+    &__layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    &__visual {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 931 / 889;
+      min-height: 0;
+    }
+
+    &__details {
+      height: auto;
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: $bp-tablet-main) and (min-width: ($bp-mobile-main + 1)) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    &__header {
+      margin-bottom: 64px;
+    }
+
+    &__title {
+      @include head-medium;
+      max-width: 540px;
+    }
+
+    &__layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap:24px;
+    }
+
+    &__visual {
+      width: 100%;
+      height: 660px;
+      min-height: 0;
+      border-radius: 12px;
+    }
+
+    &__image {
+      min-height: 0;
+    }
+
+    &__details {
+      height: 660px;
+      min-height: 660px;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    &__detail-card {
+      padding: 34px;
+      border-radius: 12px;
+    }
+    &__zoom {
+       border-radius: 12px;
+    }
+      &__detail-description {
+    @include paragraph-small;
+  }
+  }
+
+  @media (max-width: $bp-mobile-main) {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    &__header {
+      margin-bottom: 56px;
+    }
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+
+    &__visual {
+      width: 100%;
+      max-width: none;
+      height: auto;
+      aspect-ratio: 350 / 279;
+      min-height: 0;
+      border-radius: 12px;
+    }
+
+    &__image {
+      min-height: 0;
+    }
+
+    &__tabs {
+      left: 20px;
+      bottom: 20px;
+    }
+
+    &__tab {
+      border-radius: 10px;
+      padding: 8px 18px;
+      @include paragraph-xsmall;
+    }
+
+    &__details {
+      height: auto;
+      min-height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+      gap: 0px;
+    }
+
+    &__zoom {
+      border-radius: 12px 12px 0px 0px;
+      min-height: 194px;
+    }
+
+    &__zoom img{
+      height: 194px;
+    }
+
+    &__detail-card {
+      padding: 36px 42px;
+
+       border-radius: 0px 0px 12px 12px;
+    }
+
+    &__detail-head {
+      margin-bottom: 24px;
+    }
+
+    &__detail-description {
+      @include paragraph-small;
+    }
+
+    // &__point {
+    //   width: 32px;
+    //   height: 32px;
+    // }
+
+    &__zoom {
+      min-height: 200px;
+    }
+  }
+}

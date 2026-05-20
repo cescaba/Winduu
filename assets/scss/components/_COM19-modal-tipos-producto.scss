@@ -1,0 +1,201 @@
+.COM19-modal-tipos-producto {
+  &__card {
+    background: $color-blanco;
+    border: 1px solid #ECECEC;
+    border-radius: 18px;
+    padding: 36px 42px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  &__card:hover,
+  &.is-active &__card {
+    background: #DCFF8B;
+    border-color: #DCFF8B;
+
+    .COM19-modal-tipos-producto__title,
+    .COM19-modal-tipos-producto__subtitle,
+    .COM19-modal-tipos-producto__label,
+    .COM19-modal-tipos-producto__value {
+      color: $color-negro;
+    }
+
+    .COM19-modal-tipos-producto__body,
+    .COM19-modal-tipos-producto__row {
+      border-color: #A3E803;
+    }
+
+    .COM19-modal-tipos-producto__value {
+      color: #4B6B01;
+    }
+  }
+
+  &__header {
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    margin: 0;
+    @include head-medium;
+    color: $color-negro;
+  }
+
+  &__subtitle {
+    margin: 8px 0 0;
+    @include paragraph-large;
+    color: #82807f;
+    transition: color 0.25s ease;
+  }
+
+  &__body {
+    border-top: 1px solid #ececec;
+    transition: border-color 0.25s ease;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    padding: 24px 0;
+    border-bottom: 1px solid #ececec;
+    transition: border-color 0.25s ease;
+  }
+
+  &__row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  &__label {
+    @include detail-text-small;
+    color: $color-negro;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+  }
+
+  &__value {
+    @include paragraph-small;
+    color: #a9a8a7;
+    transition: color 0.25s ease;
+  }
+
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    &__card {
+      padding: 42px 36px;
+      border-radius: 12px;
+    }
+
+    &__title {
+      @include head-xsmall;
+    }
+
+    &__row {
+      padding: 12px 0;
+    }
+      &__header {
+    margin-bottom: 12px;
+  }
+  }
+
+  @media (max-width: $bp-mobile-main) {
+    &__card {
+      padding: 36px 42px;
+      border-radius: 12px;
+    }
+
+    &__title {
+      @include head-xsmall;
+    }
+
+
+    &__row {
+      padding: 12px 0;
+    }
+      &__header {
+    margin-bottom: 12px;
+  }
+
+    &__value {
+      @include paragraph-small;
+    }
+  }
+}
+
+.COM19-modal-tipos-producto-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background: $color-blanco;
+
+  &__title {
+    margin: 0 0 96px;
+    @include head-large;
+    color: $color-negro;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+  }
+
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    &__title {
+      margin-bottom: 64px;
+      @include head-medium;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 23px;
+    }
+  }
+
+  @media (max-width: $bp-mobile-main) {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    .container {
+      padding-right: 0;
+    }
+
+    &__title {
+      margin-bottom: 56px;
+      @include head-medium;
+    }
+
+    &__grid {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      margin-left: -20px;
+      padding-left: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    &__grid > .COM19-modal-tipos-producto {
+      flex: 0 0 301px;
+      min-width: 301px;
+      scroll-snap-align: start;
+    }
+  }
+}
+
+.COM19-modal-tipos-producto-section--three-cols {
+  .COM19-modal-tipos-producto-section__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    .COM19-modal-tipos-producto-section__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

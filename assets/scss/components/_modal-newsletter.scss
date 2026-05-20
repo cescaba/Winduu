@@ -1,0 +1,248 @@
+// ============================================================
+// Modal Newsletter
+// Archivo: assets/scss/components/_modal-newsletter.scss
+// ============================================================
+
+// ── Wrapper ───────────────────────────────────────────────────
+.modal-newsletter {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: none;
+
+        .modal-newsletter__card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+}
+
+
+// ── Card ──────────────────────────────────────────────────────
+.modal-newsletter__card {
+    position: absolute;
+    top: 134px;
+    right: 152px;
+    bottom: auto;
+    left: auto;
+    z-index: 1;
+    background: rgba($color-negro, 0.8);
+    border: 2px solid #b5f23b;
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 431px;
+    height: 231px;
+    color: #ffffff;
+    opacity: 0;
+    transition:
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.3s ease;
+}
+
+// ── Cerrar ────────────────────────────────────────────────────
+.modal-newsletter__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: color 0.25s ease, background 0.25s ease;
+
+    &:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+    }
+}
+
+#modalNewsletterClose {
+    display: none;
+}
+
+// ── Label ─────────────────────────────────────────────────────
+.modal-newsletter__label {
+    @include detail-text-small;
+    color: #ECECEC;
+
+}
+
+// ── Tabs ──────────────────────────────────────────────────────
+.modal-newsletter__tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.modal-newsletter__tab {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #3c3c3c;
+    color: $color-blanco;
+    @include paragraph-small;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+
+    &:hover:not(.modal-newsletter__tab--active) {
+        background: #464646;
+        color: #ffffff;
+    }
+
+    &--active {
+        background: $color-negro;
+        color: $color-lima;
+        @include paragraph-small;
+    }
+}
+
+// ── Formulario ────────────────────────────────────────────────
+.modal-newsletter__form {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-newsletter__input-wrap {
+    display: flex;
+    align-items: center;
+    margin-top: 24px;
+    gap: 8px;
+    transition: border-color 0.25s ease;
+
+
+    &:focus-within {
+        border-color: rgba(255, 255, 255, 0.65);
+    }
+}
+
+.modal-newsletter__input {
+    flex: 1;
+    background: transparent;
+    max-width: 311px;
+    border: none;
+    outline: none;
+    color: $color-blanco;
+    @include button-text;
+    border-bottom: 1px solid #ECECEC;
+    padding-bottom: 16px;
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0px 1000px #1a1a1a80 inset;
+        -webkit-text-fill-color: #ffffff;
+        caret-color: #ffffff;
+        transition: background-color 5000s ease-in-out 0s;
+
+        &::placeholder {
+            color: #A9A8A7;
+            @include button-text;
+        }
+    }
+}
+
+.modal-newsletter__submit {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: $color-negro;
+    border: none;
+    color: $color-blanco;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+
+    &:hover {
+        background: #b5f23b;
+        color: #000000;
+        transform: scale(1.06);
+    }
+
+    &:active {
+        transform: scale(0.96);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+// ── Legal ─────────────────────────────────────────────────────
+.modal-newsletter__legal {
+    color: #C5C4C4;
+    margin-top: 0;
+    @include paragraph-small;
+}
+
+// ── Status ────────────────────────────────────────────────────
+.modal-newsletter__status {
+    font-size: 0.82rem;
+    min-height: 1.1em;
+
+    &.is-success {
+        color: #b5f23b;
+    }
+
+    &.is-error {
+        color: #ff6b6b;
+    }
+}
+
+@media (max-width: $bp-tablet-main) {
+    .modal-newsletter__card {
+        top: 134px;
+        right: 48px;
+
+    }
+
+}
+
+@media (max-width: $bp-mobile-main) {
+    .modal-newsletter__card {
+        max-width: 350px;
+        height: 231px;
+        top: 88px;
+        right: 20px;
+
+    }
+
+    #modalNewsletterClose {
+        display: flex;
+    }
+
+    .modal-newsletter__tab {
+        @include paragraph-xsmall;
+
+        &--active {
+            @include paragraph-xsmall;
+        }
+    }
+
+    .modal-newsletter__legal {
+        @include paragraph-xsmall;
+    }
+}

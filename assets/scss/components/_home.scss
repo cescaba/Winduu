@@ -1,0 +1,1248 @@
+﻿// assets/scss/components/_home.scss
+
+.home-main {
+  background-color: $color-blanco;
+}
+
+.hero {
+  background-color: $color-blanco;
+  padding: 180px 0;
+
+  &__title {
+    @include head-large;
+    color: $color-negro;
+    max-width: 850px;
+    margin-bottom: 30px;
+  }
+
+  &__text {
+    @include paragraph-xlarge;
+    color: $color-gris-oscuro;
+    max-width: 650px;
+  }
+}
+
+.scroll-test {
+  padding: 100px 0;
+
+  &__title {
+    @include head-large;
+    margin-bottom: 20px;
+  }
+}
+
+.plus-control-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  width:100%;
+  background-color: $color-blanco;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+    margin-bottom: 96px;
+    max-width: 692px;
+  }
+
+  &__title {
+    font-family: $font-primary;
+    font-weight: $fw-regular;
+    font-size: $fs-h-large;
+    line-height: 56px;
+    color: $color-negro;
+    margin: 0;
+    max-width: 550px;
+  }
+
+  &__subtitle {
+    font-family: $font-primary;
+    font-weight: $fw-regular;
+    font-size: $fs-p-xlarge;
+    line-height: 36px;
+    color: $color-texto-alt;
+    margin: 0;
+    max-width: 500px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  // Tablet
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    &__header {
+      margin-bottom: 64px;
+      gap: 30px;
+    }
+
+    &__title {
+      font-size: $fs-h-medium;
+      line-height: 44px;
+      max-width: 438px;
+    }
+
+    &__subtitle {
+      font-size: $fs-p-large;
+      line-height: 28px;
+      max-width: 400px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+  }
+
+  // Mobile
+  @media (max-width: $bp-mobile-main) {
+    padding: 60px 0;
+
+    &__header {
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    &__title {
+      font-size: $fs-h-medium;
+      line-height: 44px;
+    }
+
+    &__subtitle {
+      font-size: $fs-p-large;
+      line-height: 28px;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+
+  }
+}
+
+
+
+
+.testimonials-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background-color: $color-blanco;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__heading {
+    padding-bottom: 0;
+    max-width: 100%;
+
+    .titulo-seccion {
+      margin-bottom: 0;
+    }
+  }
+
+  &__title {
+    font-family: $font-primary;
+    font-weight: $fw-regular;
+    font-size: $fs-h-large;
+    line-height: 56px;
+    color: $color-negro;
+    margin: 0;
+    max-width: 692px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  &__swiper {
+    display: none;
+  }
+
+  &__swiper.swiper {
+    display: none !important;
+  }
+
+  &--three-columns {
+    .testimonials-section__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+      .testimonials-section__grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  }
+
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    &__title {
+      font-size: $fs-h-medium;
+      line-height: 44px;
+      max-width: 438px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    &__swiper {
+      display: none;
+    }
+
+    &__swiper.swiper {
+      display: none !important;
+    }
+  }
+
+  // Mobile
+  @media (max-width: $bp-mobile-main) {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+
+    &__title {
+      font-size: $fs-h-medium;
+      line-height: 44px;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 336px;
+      gap: 12px;
+      margin-left: -20px;
+      margin-right: -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    &__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .testimonials-grid-item {
+      width: 336px;
+    }
+
+    &__swiper {
+      display: none !important;
+    }
+
+    &__swiper.swiper {
+      display: none !important;
+    }
+  }
+}
+
+.com-metrics {
+  padding-top: 90px;
+  padding-bottom: 90px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 19px;
+  }
+
+  &__value {
+    @include head-large;
+    color: $color-texto-alt;
+    padding-bottom: 12px;
+    border-bottom: 1px solid $color-gris-claro;
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    gap: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__number {
+    display: inline-block;
+    min-width: var(--com-metrics-number-width, 1ch);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  &__suffix {
+    display: inline-block;
+    white-space: pre;
+    flex: 0 0 auto;
+  }
+
+  &__label {
+    margin: 12px 0 0;
+    @include paragraph-xlarge;
+    color: $color-texto-alt;
+  }
+
+  @media (max-width: 1194px) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    max-width: 100%;
+
+    &__grid {
+      gap: 24px;
+    }
+
+    &__value {
+      @include head-medium;
+    }
+
+    &__label {
+      @include paragraph-large;
+    }
+  }
+
+  @media (max-width: 770px) {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    .container {
+      padding-right: 0;
+    }
+
+    &__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 320px;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    &__grid::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.cajas-ventajas-home {
+  padding-top: 90px;
+  padding-bottom: 90px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    width: 702px;
+    gap: 36px;
+    margin-bottom: 96px;
+  }
+
+  &__title {
+    @include head-large;
+    color: $color-negro;
+    max-width: 700px;
+  }
+
+  &__intro {
+    @include paragraph-xlarge;
+    color: $color-texto-alt;
+    max-width: 720px;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  &__card {
+    border: 1px solid #C5C4C4;
+    background: $color-blanco;
+    border-radius: 18px;
+    padding: 56px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  &__icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-bottom: 36px;
+    color: #6A6866;
+  }
+
+  &__card-title {
+    @include head-medium;
+    margin: 0 0 10px;
+    color: #6A6866;
+  }
+  &__card-text {
+    @include paragraph-large;
+    color: #A9A8A7;
+    margin: 0;
+  }
+
+  &__card.is-active {
+    background: $color-negro;
+    border-color: $color-negro;
+  }
+
+  &__card.is-active .cajas-ventajas-home__card-title,
+  &__card.is-active .cajas-ventajas-home__card-text {
+    color: $color-lima;
+  }
+
+  &__card.is-active .cajas-ventajas-home__icon {
+    color: $color-lima;
+  }
+
+  &__detail {
+    background: $color-gris-frio;
+    border-radius: 18px;
+    padding: 56px;
+    min-height: 100%;
+  }
+
+  &__detail-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  &__detail-icon {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    color: $color-gris-oscuro;
+  }
+
+  &__detail-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  &__detail-tag {
+    @include detail-text-small;
+    text-transform: uppercase;
+    color: $color-gris-oscuro;
+  }
+
+  &__detail-text {
+    @include paragraph-large;
+    color: $color-texto-alt;
+    margin: 0;
+  }
+
+  &__detail_movil {
+    display: none;
+  }
+
+  &__detail_movil.is-active {
+    display: none;
+  }
+
+  @media (max-width: 1194px) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    &__header {
+      width: 537px;
+      gap: 30px;
+      margin-bottom: 64px;
+    }
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__intro {
+      @include paragraph-large;
+    }
+
+    &__layout {
+      gap: 24px;
+    }
+
+    &__grid {
+      gap: 24px;
+    }
+
+    &__card {
+      padding: 36px 47px 36px 42px;
+      text-align: left;
+    }
+
+    &__icon {
+      margin-bottom: 36px;
+    }
+
+    &__card-title {
+      @include head-xsmall;
+      margin: 0 0 8px;
+    }
+
+    &__card-text {
+      @include paragraph-small;
+    }
+
+    &__detail {
+      padding: 36px 47px 36px 42px;
+    }
+
+    &__detail-head {
+      display: none;
+    }
+
+    &__detail-text {
+      @include paragraph-small;
+    }
+  }
+
+  @media (max-width: 850px) {
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+
+    &__header {
+      width: 100%;
+    }
+
+    &__grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &__detail {
+      display: none;
+    }
+
+    &__detail_movil {
+      display: none;
+      background: $color-gris-frio;
+      border-radius: 0 0 18px 18px;
+      margin-top: -20px;
+      padding: 36px 47px 36px 42px;
+    }
+
+    &__detail_movil.is-active {
+      display: flex;
+    }
+
+    &__card.is-active {
+      background: $color-negro;
+      border-radius: 18px 18px 0 0;
+    }
+
+    &__card-title {
+      @include head-xsmall;
+      margin: 0 0 8px;
+    }
+
+    &__card-text {
+      @include paragraph-small;
+    }
+  }
+}
+
+
+// =========================================================
+// .com05-solo-winduu-section - Jerico
+// Sección de cards con grid responsive.
+// =========================================================
+.com05-solo-winduu-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background-color: $color-blanco;
+  overflow-x: hidden;
+
+  --com05-grid-gap: 20px;
+
+  &__header {
+    margin-bottom: 96px;
+  }
+
+  &__title {
+    @include head-large;
+    max-width: 550px;
+    color: $color-negro;
+    margin: 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--com05-grid-gap);
+    align-items: stretch;
+  }
+}
+
+// =========================================================
+// Card individual del bloque COM05 (PRODUCCIÓN)
+// =========================================================
+.com05-solo-winduu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 36px 30px 64px;
+  background: $color-gris-frio;
+  border-radius: 18px;
+
+  max-height: 694px;
+
+  --com05-text-max: 343px;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    @include head-medium;
+    color: $color-negro;
+    margin-bottom: 18px;
+    max-width: var(--com05-text-max);
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  &__media img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  &__icons {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+  }
+
+  &__description {
+    @include paragraph-large;
+    color: $color-texto-alt;
+    margin: 0;
+    max-width: var(--com05-text-max);
+  }
+}
+
+// =========================================================
+// TABLET
+// =========================================================
+
+@media (max-width:1194px) {
+
+  .com05-solo-winduu-section {
+    --com05-grid-gap: 24px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    &__title {
+      @include head-medium;
+      max-width: 350px;
+    }
+  }
+
+  .com05-solo-winduu-card {
+    max-height: 545px;
+    padding: 36px 30px 57px;
+
+    &__title {
+      @include head-xsmall;
+    }
+
+    &__description {
+      @include paragraph-medium;
+    }
+  }
+}
+
+
+// =========================================================
+// MOBILE
+// =========================================================
+
+@media (max-width: $bp-mobile) {
+  .com05-solo-winduu-card__description {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .cajas-ventajas-home {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .com05-solo-winduu-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    &__header {
+      margin-bottom: 32px;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    &__title {
+      @include head-medium;
+      max-width: 350px;
+    }
+  }
+
+  .com05-solo-winduu-card {
+    min-height: auto;
+    padding: 36px 30px;
+    --com05-text-max: 290px;
+
+    &__title {
+      @include head-xsmall;
+    }
+
+    &__description {
+      @include paragraph-small;
+    }
+  }
+}
+
+
+
+// =========================================================
+// .feature-section - Jerico Confirmado
+// Bloque de texto + imagen con escala responsive.
+// =========================================================
+
+.feature-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background-color: $color-blanco;
+  overflow-x: hidden;
+
+  // Variables del componente
+  --content-gap: 36px;
+  --column-gap: 68px;
+
+  &__header {
+    display: grid;
+    grid-template-columns: 407px 1fr; // 👈 fijo + flexible
+    column-gap: var(--column-gap);
+    align-items: start;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--content-gap);
+    min-width: 0;
+  }
+
+  &__title {
+    @include head-large;
+    margin: 0;
+  }
+
+  &__description {
+    @include paragraph-xlarge;
+    margin: 0;
+  }
+
+  &__image {
+    position: relative;
+    width: 100%;
+    height: 100%; // toma la altura del grid row
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  &__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+
+@media (max-width: 1194px) {
+  .plus-control-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .feature-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    &__header {
+      display: grid;
+      grid-template-columns: 308px 1fr; // 👈 fijo exacto maqueta
+      column-gap: 67px; // asegúrate que tenga unidad
+      align-items: start;
+    }
+
+    &__title {
+      @include head-medium;
+      max-width: 308px; // opcional refuerzo
+    }
+
+    &__description {
+      @include paragraph-large;
+      max-width: 308px; // opcional refuerzo
+    }
+
+    &__image img {
+      //height: 100%;
+    }
+  }
+}
+
+
+@media (max-width: $bp-mobile) {
+  .plus-control-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .feature-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    --content-gap: 24px;
+
+    &__header {
+      grid-template-columns: 1fr;
+      row-gap: 56px;
+    }
+
+    &__content {
+      max-width: none;
+      width: 100%;
+    }
+
+
+    &__title {
+      @include head-medium;
+      max-width: none; // elimina 308px heredado
+      width: 100%;
+    }
+
+    &__description {
+      @include paragraph-large;
+      max-width: none; // elimina 308px heredado
+      width: 100%;
+    }
+
+    &__image {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+  }
+}
+
+
+
+// =========================================================
+// .com04-aislamiento-section - Jerico
+// Overlay de texto sobre imagen, con ajustes por breakpoint.
+// =========================================================
+
+// Desktop base.
+.com04-aislamiento-section {
+  position: relative;
+  padding: 0;
+  background-color: $color-blanco;
+  overflow: hidden;
+  min-height: 100vh;
+
+  // Imagen de fondo del bloque.
+  &__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Imagen inferior extra para mobile.
+  &__media-duplicate {
+    display: none;
+  }
+
+  &__media-duplicate img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__view-toggle {
+    display: none;
+  }
+
+  &__view-toggle-text {
+    display: none;
+  }
+
+  &__view-toggle-image {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  // Contenido por encima de la imagen.
+  .container {
+    position: relative;
+    z-index: 2;
+    padding-top: 146px;
+  }
+
+  // Panel con blur para texto.
+  &__content {
+    box-sizing: border-box;
+    padding: 56px;
+    max-width: calc(636px + 112px); // 636 + 56 + 56
+    border-radius: 18px;
+    backdrop-filter: blur(9px);
+
+background: rgba(255, 255, 255, 0.1);
+border: 1px solid rgba(255, 255, 255, 0.1);
+
+
+  }
+
+  // Titulo principal.
+  &__title {
+    @include head-large;
+    color: $color-blanco;
+    max-width: 636px;
+    margin: 0 0 28px;
+  }
+
+  // Texto descriptivo.
+  &__description {
+    @include paragraph-xlarge;
+    color: $color-blanco;
+    max-width: 636px;
+    margin: 0 0 48px;
+  }
+}
+
+// Tablet: ajusta espaciados y medidas tipograficas.
+@media (max-width: 1194px) {
+  .com04-aislamiento-section {
+    .container {
+      padding-top: 46px;
+    }
+
+    &__content {
+      padding: 46px 48px 48px;
+      max-width: min(calc(596px + 96px),
+          // ancho panel + paddings laterales
+          100%);
+    }
+
+    &__title {
+      @include head-medium;
+      max-width: 596px;
+      line-height: 44px;
+    }
+
+    &__description {
+      @include paragraph-large;
+      max-width: 596px;
+      line-height: 28px;
+    }
+  }
+}
+
+// =========================================================
+// Mobile: layout en 2 bloques verticales
+// Imagen duplicada SOLO para <= 390px
+// =========================================================
+
+@media (max-width: $bp-mobile-main) {
+  .com04-aislamiento-section {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+
+    &__media {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100dvh;
+      object-fit: cover;
+      object-position: 78% center;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    &__content {
+      width: 100%;
+      height: 100dvh;
+      padding: 64px 21px 284px 20px;
+      max-width: 100%;
+      box-sizing: border-box;
+      border-radius: 0;
+      background-color: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(9px);
+    }
+
+    // Tipografía mobile.
+    &__title {
+      @include head-medium;
+      max-width: 100%;
+      line-height: 44px;
+    }
+
+    &__description {
+      @include paragraph-large;
+      max-width: 100%;
+      line-height: 28px;
+    }
+
+    &__media-duplicate {
+      display: none;
+      width: 100%;
+      height: 100dvh;
+      position: relative;
+      z-index: 2;
+    }
+
+    &__media-duplicate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 78% center;
+      display: block;
+    }
+
+    &__view-toggle {
+      position: absolute;
+      left: 20px;
+      bottom: 36px;
+      z-index: 3;
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0px 4px 8px rgba(29, 28, 27, 0.04);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+      color: $color-blanco;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    &.is-media-mode &__media,
+    &.is-media-mode .container {
+      display: none;
+      pointer-events: none;
+    }
+
+    &.is-media-mode &__media-duplicate {
+      display: block;
+    }
+
+    &.is-media-mode &__view-toggle-icon {
+      display: none;
+    }
+
+    &.is-media-mode &__view-toggle-text {
+      display: inline-flex;
+    }
+  }
+}
+
+// Home: bloque especifico para seccion de detalles tecnicos.
+
+.technical-details-section {
+  background: $color-blanco;
+
+  &__header {
+    text-align: left;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  // Desktop
+  @media (min-width: $bp-desktop-main) {
+
+    &__title {
+      @include head-large;
+    }
+
+    &__header {
+      margin-bottom: 96px;
+    }
+
+    &__grid {
+      gap: 19px;
+    }
+  }
+
+  // Tablet
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__header {
+      margin-bottom: 64px;
+    }
+
+    &__grid {
+      gap: 24px;
+    }
+  }
+
+  //  Mobile 
+  @media (max-width: $bp-mobile-main) {
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__header {
+      margin-bottom: 56px;
+    }
+
+    &__grid {
+      grid-auto-columns: 301px;
+      width: calc(100% + 40px);
+      margin-left: -20px;
+      margin-right: -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      grid-template-columns: none;
+      gap: 12px;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+
+      -webkit-overflow-scrolling: touch;
+
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 20px;
+      scroll-padding-right: 20px;
+      scrollbar-width: none;
+
+      // Si solo hay una tarjeta, desactiva el carrusel y usa todo el ancho del contenedor.
+      &:has(> :only-child),
+      &.technical-details-section__grid--single {
+        grid-auto-columns: minmax(0, 1fr);
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+        overflow-x: visible;
+        scroll-snap-type: none;
+        scroll-padding-left: 0;
+        scroll-padding-right: 0;
+      }
+    }
+
+    &__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-specs__card {
+      scroll-snap-align: start;
+    }
+
+  }
+}

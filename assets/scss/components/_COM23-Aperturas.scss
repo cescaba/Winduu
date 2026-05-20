@@ -1,0 +1,239 @@
+.COM23-Aperturas {
+  --com23-card-width: calc((100% - (var(--com23-gap) * 2)) / 3);
+  --com23-gap: 20px;
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background: $color-blanco;
+
+  &__header {
+    margin-bottom: 48px;
+  }
+
+  &__title {
+    margin: 0;
+    @include head-large;
+    color: $color-negro;
+  }
+
+  &__dots {
+    margin-top: 96px;
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    max-width: none;
+  }
+
+  &__dot {
+    width: 276px;
+    flex: 0 0 auto;
+    height: 1px;
+    border-radius: 0;
+    border: 0;
+    background: rgba(26, 26, 26, 0.1);
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: background-color 0.2s ease;
+
+    .COM23-Aperturas__dot-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0;
+      background: $color-negro;
+      transition: width 0.35s ease;
+    }
+
+    &.is-active {
+      .COM23-Aperturas__dot-progress {
+        width: 100%;
+      }
+    }
+  }
+
+  &__carousel {
+    position: relative;
+  }
+
+  &__track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--com23-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__card {
+    flex: 0 0 var(--com23-card-width);
+    width: var(--com23-card-width);
+    height: 530px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    background: #F9F8F6;
+    padding: 36px 30px;
+    min-height: 530px;
+    text-decoration: none;
+    color: $color-negro;
+    scroll-snap-align: start;
+  }
+
+  &__card-title {
+    margin: 0;
+    @include head-medium;
+    color: $color-negro;
+  }
+
+  &__media {
+    margin-top: 18px;
+    flex: 1 1 auto;
+    min-height: 218px;
+    border-radius: 6px;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__placeholder {
+    width: 96px;
+    height: 96px;
+    border-radius: 8px;
+    border: 1px dashed rgba(26, 26, 26, 0.25);
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #16181d;
+    color: $color-blanco;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+    z-index: 2;
+
+    &:hover {
+      background: #252830;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    svg {
+      width: 22.29px;
+      height: auto;
+    }
+  }
+
+  &__arrow--prev {
+    left: 15px;
+  }
+
+  &__arrow--next {
+    right: 15px;
+  }
+
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    --com23-gap: 24px;
+    --com23-card-width: calc((100% - (var(--com23-gap) * 2)) / 3);
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__header {
+      margin-bottom: 47.58px;
+    }
+
+    &__dots {
+      margin-top: 64px;
+    }
+
+    &__card {
+      height: 412px;
+      min-height: 412px;
+    }
+
+    &__card-title {
+      @include head-xsmall;
+    }
+
+  }
+
+  @media (max-width: $bp-mobile-main) {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    --com23-gap: 12px;
+    --com23-card-width: 320px;
+
+    &__title {
+      @include head-medium;
+    }
+
+    &__track {
+      gap: var(--com23-gap);
+      margin-left: -20px;
+      margin-right: -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: 20px;
+    }
+        &__card-title {
+      @include head-xsmall;
+    }
+    &__dots{
+      display: none;
+    }
+    &__card {
+      flex: 0 0 var(--com23-card-width);
+      width: var(--com23-card-width);
+      height: 412px;
+      min-height: 412px;
+    }
+
+    &__dot {
+      width: 84px;
+    }
+
+    &__arrow {
+      display: none !important;
+    }
+
+    &__header {
+      margin-bottom: 56px;
+    }
+
+  }
+}

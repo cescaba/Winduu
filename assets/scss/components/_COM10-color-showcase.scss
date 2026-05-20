@@ -1,0 +1,156 @@
+.color-showcase .swiper{
+padding:0 0.8px;
+}
+.color-showcase {
+    --accent: #C1F945;
+    padding-bottom: 90px;
+    padding-top:20px;
+    &__header { 
+        padding-bottom: 56px; 
+        padding-top: 70px;
+        position: sticky;
+        top: 40px;
+        z-index: 5;
+        background: $color-blanco;
+    }
+
+    &.has-pro-header-hidden-sticky {
+      .color-showcase__header.is-sticky-active {
+        top: 0;
+      }
+    }
+    
+    &__title { @include head-large; margin-bottom: 36px;max-width: 550px;  }
+    &__intro { @include paragraph-xlarge; color: $color-texto-alt; padding-bottom:96px;max-width: 692px; }
+
+    &__label { 
+        display: block; @include detail-text-small; 
+         color: $color-negro; margin-bottom: 8px; 
+    }
+
+    &__filters {
+        display: flex; gap: 8px; flex-wrap: wrap;
+        .btn-filter {
+            padding: 2px 12px; border-radius: 20px;
+            background: #F9F8F6; 
+            color: $color-gris-oscuro;
+            @include detail-text-small; 
+            border: none; cursor: pointer;
+            transition: 0.3s;
+            &.is-active{ background: $color-negro; color: var(--accent); }
+            &:not(.is-active):hover { background: $color-gris-claro; color: $color-gris-oscuro;}
+        }
+    }
+
+    &__slider {
+        overflow: visible !important;
+    }
+
+    &__grid {
+      @media (min-width: $bp-tablet-main) {
+        scrollbar-width: none;
+          -ms-overflow-style: none;
+          &::-webkit-scrollbar {
+             display: none;
+          }
+          display: grid !important;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 64px 20px;
+          transform: none !important;
+      }
+      @media (min-width: ($bp-mobile-main + 1px)) and (max-width: ($bp-tablet-main - 1)) {
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+          &::-webkit-scrollbar {
+              display: none;
+          }
+          display: grid !important;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 36px 22px;
+          transform: none !important;
+      }
+    }
+
+    @media (max-width: $bp-tablet-main) {
+        &__title { @include head-medium;
+          margin-bottom: 30px;
+          max-width: 537px; 
+        }
+        &__intro { @include paragraph-large;max-width: 537px;     padding-bottom: 64px; }
+        &__header { padding-bottom: 56px; }
+        padding-bottom: 64px;
+    padding-top:0px;
+    margin-top:-6px;
+      }
+
+    @media (max-width: $bp-mobile-main) {
+        overflow: hidden;
+
+        &__title { @include head-medium;
+          margin-bottom: 24px;
+        }
+        &__intro { @include paragraph-large; }
+        &__header {
+          max-width: 100%;
+          position: static;
+          margin-bottom: 0px;
+          padding-bottom:36px;
+        }
+        &__filter-wrapper { margin-bottom: 0px; }
+        &__slider {
+          width: calc(100% + 40px) !important;
+          margin-left: -20px !important;
+          margin-right: -20px !important;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+          overflow-x: auto !important;
+          overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          box-sizing: border-box;
+
+          &::-webkit-scrollbar {
+            display: none;
+          }
+        }
+        &__grid {
+          display: flex !important;
+          gap: 12px !important;
+          padding-left: 20px !important;
+          padding-right: 20px !important;
+          width: max-content !important;
+          transform: none !important;
+          box-sizing: border-box;
+        }
+        padding: 48px 0;
+    }
+}
+
+.color-card {
+    transition: opacity 0.3s, transform 0.3s;
+    &__box {
+        aspect-ratio: 1/1;
+        margin-bottom: 18px; background-size: cover;
+        background-repeat: round;
+        &--bordered {
+            border: 1px solid #D1D1D1;
+        }
+    }
+    &__category { display: block; @include detail-text-small; color: $color-gris-oscuro; margin-bottom: 4px; }
+    &__name { @include head-medium; color: $color-negro; line-height: 1.2; }
+
+    @media (max-width: $bp-tablet-main) {
+        &__name { @include head-xsmall; }
+    }
+    @media (max-width: $bp-mobile-main) {
+        &__name { @include head-xsmall; }
+        &__box {
+          margin-bottom: 12px
+        }
+    }
+
+    @media (max-width: $bp-mobile-main) {
+        flex: 0 0 154px;
+        width: 154px !important;
+    }
+}

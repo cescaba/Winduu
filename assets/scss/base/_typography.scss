@@ -1,0 +1,113 @@
+// assets/scss/base/_typography.scss
+
+// --- HEADINGS ---
+@mixin head-xlarge {
+    font-family: $font-primary;
+    font-size: $fs-h-xlarge;
+    line-height: 96px;
+    font-weight: $fw-regular;
+}
+
+@mixin head-large {
+    font-family: $font-primary;
+    font-size: $fs-h-large;
+    line-height: 56px;
+    font-weight: $fw-regular;
+}
+
+@mixin head-medium {
+    font-family: $font-primary;
+    font-size: $fs-h-medium;
+    line-height: 44px;
+    font-weight: $fw-regular;
+}
+
+@mixin head-small {
+    font-family: $font-primary;
+    font-size: $fs-h-small;
+    line-height: 36px;
+    font-weight: $fw-regular;
+}
+
+@mixin head-xsmall {
+    font-family: $font-primary;
+    font-size: $fs-h-xsmall;
+    line-height: 32px;
+    font-weight: $fw-regular;
+}
+
+
+
+// --- PARAGRAPHS ---
+@mixin paragraph-xlarge {
+    font-family: $font-primary;
+    font-size: $fs-p-xlarge;
+    line-height: 36px;
+    font-weight: $fw-regular;
+}
+
+@mixin paragraph-large {
+    font-family: $font-primary;
+    font-size: $fs-p-large;
+    line-height: 28px;
+    font-weight: $fw-regular;
+}
+
+@mixin paragraph-medium {
+    font-family: $font-primary;
+    font-size: $fs-p-medium;
+    line-height: 24px;
+    font-weight: $fw-regular;
+}
+
+@mixin paragraph-small {
+    font-family: $font-primary;
+    font-size: $fs-p-small;
+    line-height: 22px;
+    font-weight: $fw-regular;
+}
+
+@mixin paragraph-xsmall {
+    font-family: $font-primary;
+    font-size: $fs-p-xsmall;
+    line-height: 20px;
+    font-weight: $fw-regular;
+}
+
+@mixin paragraph-blog {
+    font-family: $font-primary;
+    font-size: $fs-p-xlarge;
+    line-height: 1.4;
+    font-weight: $fw-light;
+}
+
+// --- OTROS (Menú y Botones) ---
+@mixin menu-text {
+    font-family: $font-primary;
+    font-size: $fs-menu;
+    line-height: 18px;
+    font-weight: $fw-regular;
+}
+
+@mixin button-text {
+    font-family: $font-primary;
+    font-size: $fs-btn;
+    line-height: 20px;
+    font-weight: $fw-regular;
+}
+
+@mixin detail-text {
+    font-family: $font-primary;
+    font-size: $fs-detail;
+    line-height: 20px;
+    font-weight: $fw-medium;
+}
+
+@mixin detail-text-small {
+    font-family: $font-primary;
+    font-size: $fs-detail-small;
+    line-height: 20px;
+    font-weight: $fw-medium;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}

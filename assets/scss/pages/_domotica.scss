@@ -1,0 +1,961 @@
+.site-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-domotica {
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 162px;
+  padding-bottom: 104px;
+
+  .container {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .hero-domotica__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 748px;
+    min-height: 348px;
+    width: 42%;
+    padding: 56px;
+    border-radius: 18px;
+    background-color: rgba($color-blanco, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    h2 {
+      @include head-large;
+      color: $color-blanco;
+      margin-bottom: 36px;
+    }
+
+    p {
+      @include paragraph-xlarge;
+      color: $color-gris-frio;
+    }
+  }
+}
+
+.descubrir-container {
+  display: flex;
+  flex-direction: column;
+  max-width: $container-desktop;
+  min-width: 958px;
+  padding: 180px 0;
+
+  .descubrir-container__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+
+    h2 {
+      @include head-large;
+      color: $color-negro;
+      margin-bottom: 36px;
+      width: 50%;
+    }
+
+    p {
+      @include paragraph-xlarge;
+      color: $color-texto-alt;
+      max-width: 50%;
+    }
+  }
+
+  .descubrir-container__tec {
+    display: flex;
+    width: 100%;
+    padding-top: 96px;
+    gap: 21px;
+
+    .tec-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 455px;
+      max-height: 642px;
+      overflow: hidden;
+      box-sizing: border-box;
+      box-shadow: 0 4px 8px rgba(29, 28, 27, 0.04);
+
+      .tec-txt {
+        display: flex;
+        flex-direction: column;
+        padding: 56px;
+        margin-bottom: 2px;
+
+        h3 {
+          @include head-medium;
+          color: $color-negro;
+        }
+
+        p {
+          @include paragraph-large;
+          color: $color-texto-alt;
+          margin-top: 24px;
+        }
+
+        .store-btns {
+          display: flex;
+          gap: 9px;
+          margin-top: 36px;
+
+          .str-btn {
+            margin: 0;
+            padding: 0;
+            border: none;
+
+            img {
+              margin: 0;
+              padding: 0;
+              max-width: 455px;
+              max-height: 425px;
+              object-fit: contain;
+            }
+          }
+        }
+      }
+
+      img {
+        object-fit: cover;
+        width: 100%;
+        display: block;
+      }
+    }
+
+    .tec-item:nth-child(1) {
+      border: 1px solid $color-gris-frio;
+    }
+
+    .tec-item:nth-child(2),
+    .tec-item:nth-child(3) {
+      background: rgba(26, 26, 26, 0.05);
+    }
+
+    .tec-item:nth-child(2) .tec-txt,
+    .tec-item:nth-child(3) .tec-txt {
+      padding: 56px 56px 0 56px;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      row-gap: 4px;
+      padding: 92px 56px;
+      max-height: 222px;
+
+      img {
+        margin: 0;
+        width: 107px;
+        height: 107px;
+        object-fit: contain;
+        display: block;
+        align-self: start;
+      }
+
+      img:nth-child(1) {
+        padding: 0px 6px 10px 6px;
+      }
+    }
+  }
+}
+
+/* --- SISTEMA STICKY NAV PARA SECCIONES (Scrollspy) --- */
+/*
+  * CÓMO LLEVAR ESTE BOTÓN (PANEL) A OTRA PÁGINA:
+  * 1. Envuelve todo el bloque de secciones en un contenedor con clase .domotica-sections-wrapper (o el prefijo que uses).
+  * 2. Añade este contenedor con clase .domotica-nav-sticky-container, el cual aloja dentro la barra de navegación (nav).
+  *    Asegúrate de cambiar los colores activos de los enlaces en tu CSS basándote en el atributo href.
+  * 3. A las secciones individuales, añádeles `scroll-margin-top` para evitar que queden ocultas detrás de la barra flotante.
+  * 4. Y por último, usar el IntersectionObserver en Javascript.
+  */
+
+.domotica-sections-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.domotica-nav-sticky-container {
+  position: sticky;
+  top: 50px;
+  /* Ajusta aquí la distancia del botón respecto a la parte superior de la pantalla */
+  z-index: 100;
+  /* Flota por encima de las secciones */
+  pointer-events: none;
+  /* No corta clics laterales fuera de la píldora central */
+  margin-top: 20px;
+
+  nav.domotica-nav.solar-nav {
+    pointer-events: auto;
+    /* Devuelve el click dentro de la botonera */
+    margin-bottom: 0;
+    padding: 0 !important;
+    padding-top: 20px !important;
+    /* REQUERIDO: Elimina los espacios de 180px por defecto que arrastraba de .solar-nav */
+
+    .solar-nav__inner {
+      width: 431px; // 3 pills: Puertas / Persianas / Cancelas
+      padding: 5px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      /* Sombra para que destaque flotando */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      border-radius: 50px;
+      background: $color-blanco;
+      height: 72px;
+
+      .solar-pill {
+        @include button-text;
+        text-decoration: none;
+        color: $color-negro;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 52px;
+        padding: 0 34px;
+        border-radius: 50px;
+        transition: background-color 0.25s ease, color 0.25s ease;
+        max-width: 120px;
+        max-height: 69px;
+
+        &:hover {
+          background: $color-gris-frio;
+          color: $color-negro;
+        }
+      }
+
+      /* Color activo basado en el href de la píldora para que no dependa de su contenedor */
+      & .is-active {
+        color: $color-blanco !important;
+      }
+
+      a[href="#section-puertas"].is-active {
+        background-color: #6E7894;
+      }
+
+      a[href="#section-persianas"].is-active {
+        background-color: #9d84a3;
+      }
+
+      a[href="#section-cancelas"].is-active {
+        background-color: #7c877c;
+      }
+    }
+  }
+}
+
+.domotica-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: $container-desktop;
+  padding-bottom: 90px; // igual que .solar-section margin-bottom en protección solar
+  scroll-margin-top: 150px;
+  /* Margen de respiro para que el ancla (sección desplazada) no quede tras el sticky nav */
+
+  .puertas-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    .puertas-title {
+      @include head-large;
+      color: $color-negro;
+      max-width: 550px;
+      //ESTO fuerza que cada span vaya en una línea
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cards-container {
+      display: flex;
+      gap: 20px;
+      padding-top: 96px;
+
+      .card-item {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 455px;
+        min-height: 485px;
+        overflow: hidden;
+
+        h3 {
+          @include head-medium;
+          color: $color-negro;
+          margin-bottom: 18px;
+          margin-top: 18px;
+        }
+
+        p {
+          @include paragraph-large;
+          color: $color-texto-alt;
+          max-width: 376px;
+        }
+      }
+    }
+  }
+
+  .persianas-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    h2 {
+      @include head-large;
+      padding-bottom: 30px;
+      color: $color-negro;
+      max-width: 550px;
+    }
+
+    >p {
+      @include paragraph-xlarge;
+      color: $color-texto-alt;
+      max-width: 702px;
+    }
+
+    .cards-container {
+      display: flex;
+      gap: 20px;
+      margin-top: 96px;
+
+      .card-item {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 455px;
+        min-height: 485px;
+        overflow: hidden;
+
+        h3 {
+          @include head-medium;
+          color: $color-negro;
+          margin-bottom: 18px;
+          margin-top: 18px;
+        }
+
+        .persianas-span-1 {
+          max-width: 70%
+        }
+
+        p {
+          @include paragraph-large;
+          color: $color-texto-alt;
+          max-width: 376px;
+        }
+      }
+    }
+  }
+
+  .cancelas-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    h2 {
+      @include head-large;
+      color: $color-negro;
+      max-width: 550px;
+
+      span {
+        display: block;
+      }
+    }
+
+    .cards-container {
+      display: flex;
+      gap: 20px;
+      margin-top: 96px;
+      width: 100%;
+
+      .card-item {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 455px;
+        min-height: 485px;
+        overflow: hidden;
+
+        h3 {
+          @include head-medium;
+          color: $color-negro;
+          margin-bottom: 18px;
+          margin-top: 18px;
+        }
+
+        .cancelas-span-2 {
+          max-width: 70%;
+        }
+
+        p {
+          @include paragraph-large;
+          color: $color-texto-alt;
+          max-width: 376px;
+        }
+      }
+    }
+  }
+
+  // Imágenes de las cards
+  .card-item img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+}
+
+.com-faq {
+  width: 100%;
+}
+
+/* tablet */
+@media (max-width: $bp-tablet-main) {
+  .hero-domotica {
+    padding-left: 47px;
+    padding-bottom: 57px;
+
+    .hero-domotica__content {
+      min-height: 288px;
+
+      p {
+        @include paragraph-large;
+      }
+    }
+  }
+
+  .descubrir-container {
+    padding: 128px 0;
+    max-width: $container-tablet;
+    min-width: 810px;
+    width: 100%;
+
+    .descubrir-container__content {
+      max-width: 537px;
+      width: 100%;
+
+      h2 {
+        @include head-medium;
+        margin-bottom: 30px;
+        width: 70%;
+
+      }
+
+      p {
+        @include paragraph-large;
+        max-width: 100%;
+
+      }
+    }
+
+    .descubrir-container__tec {
+      padding-top: 64px;
+      gap: 24px;
+
+      .tec-item {
+        max-width: 350px;
+        max-height: 528px;
+
+        .tec-txt {
+          padding: 36px 30px;
+
+          h3 {
+            @include head-xsmall;
+          }
+
+          p {
+            @include paragraph-small;
+            margin-top: 24px;
+
+            span {
+              display: block;
+            }
+          }
+        }
+
+        img {
+          margin-top: 43px;
+        }
+      }
+
+      .tec-item:nth-child(2) img {
+        margin-top: 28px;
+      }
+
+      .tec-item:nth-child(2) .tec-txt,
+      .tec-item:nth-child(3) .tec-txt {
+        padding: 36px 30px 0 30px;
+      }
+
+      .icons-grid {
+        padding: 74px 30px 108px 30px;
+        gap: 9px;
+        row-gap: 4px;
+        max-height: 190px;
+
+        img {
+          margin: 0;
+          width: 90px;
+          height: 90px;
+        }
+
+        img:nth-child(1) {
+          padding: 0px 4px 8px 4px;
+        }
+      }
+    }
+  }
+
+  .domotica-sections-wrapper {
+    width: 100%;
+  }
+
+  .domotica-nav-sticky-container {
+    top: 50px;
+    margin-top: 20px;
+  }
+
+  .domotica-section {
+    max-width: $container-tablet;
+    padding-bottom: 140px; // igual que .solar-section tablet
+    scroll-margin-top: 120px;
+
+    .domotica-nav {
+      margin-bottom: 56px; // igual que .solar-nav tablet
+      padding-top: 0;
+    }
+
+    .puertas-container {
+      h2 {
+        @include head-medium;
+        max-width: 405px;
+      }
+
+      .cards-container {
+        padding-top: 64px;
+        gap: 24px;
+
+        .card-item {
+          max-width: 350px;
+          min-height: 373px;
+
+          h3 {
+            @include head-xsmall;
+          }
+
+          p {
+            @include paragraph-xsmall;
+            max-width: 260px;
+          }
+        }
+      }
+    }
+
+    .persianas-container {
+      h2 {
+        @include head-medium;
+        max-width: 537px;
+        margin-bottom: 30px;
+      }
+
+      >p {
+        @include paragraph-large;
+        max-width: 537px;
+      }
+
+      .cards-container {
+        margin-top: 64px;
+        gap: 24px;
+
+        .card-item {
+          max-width: 350px;
+          min-height: 373px;
+
+          h3 {
+            @include head-xsmall;
+            max-width: 300px;
+          }
+
+          p {
+            @include paragraph-xsmall;
+            max-width: 260px;
+          }
+        }
+      }
+    }
+
+    .cancelas-container {
+      h2 {
+        @include head-medium;
+        max-width: 405px;
+      }
+
+      .cards-container {
+        margin-top: 64px;
+        gap: 24px;
+
+        .card-item {
+          max-width: 350px;
+          min-height: 373px;
+
+          h3 {
+            @include head-xsmall;
+            max-width: 300px;
+          }
+
+          p {
+            @include paragraph-xsmall;
+            max-width: 260px;
+          }
+        }
+      }
+    }
+  }
+
+  .com-faq {
+    width: 100%;
+  }
+}
+
+.hero-toggle-btn {
+  display: none !important;
+}
+
+/* mobile */
+@media (max-width: $bp-mobile-main) {
+  .hero-domotica {
+    flex-direction: column;
+    align-items: center;
+    height: 844px;
+    display: flex;
+    padding-top: 80px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 0px;
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: auto 844px;
+    min-height: unset;
+    overflow: hidden;
+
+    position: relative; // <-- necesario para el overlay
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba($color-blanco, 0.1); // o rgba(0,0,0,0.35) si prefieres oscurecer
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 0;
+      transition: all 0.5s ease;
+    }
+
+    &.glass-hidden {
+      &::before {
+        background-color: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      .hero-domotica__content {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    .hero-domotica__content {
+      margin: 0px;
+      padding: 2px;
+      width: 100%;
+      height: 100%;
+      min-width: 352px;
+      min-height: 349px;
+      position: relative; // <-- para quedar por encima del overlay
+      z-index: 1;
+      // en móvil el blur ya lo hace el overlay:
+      background-color: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transition: opacity 0.3s ease;
+
+      h2 {
+        @include head-medium;
+        margin-bottom: 24px;
+      }
+    }
+
+    .hero-toggle-btn {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      display: flex !important; // Forzado para móvil
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      z-index: 100;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      &.is-active {
+        background: rgba(255, 255, 255, 0.4);
+        transform: scale(0.95);
+      }
+
+      // Iconos toggle — mismo patrón que cerramientos
+      &__icon-media,
+      &__icon-text {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+
+        img {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      &__icon-text {
+        display: none;
+      }
+    }
+
+  }
+
+  // Activo: imagen visible → icono texto, icono imagen oculto
+  .hero-domotica.is-media-mode .hero-toggle-btn__icon-media {
+    display: none;
+  }
+
+  .hero-domotica.is-media-mode .hero-toggle-btn__icon-text {
+    display: inline-flex;
+  }
+
+  .descubrir-container {
+    padding: 96px 20px;
+    min-width: 350px;
+    width: 100%;
+    height: auto;
+
+    .descubrir-container__content {
+      width: 100%;
+
+      h2 {
+        @include head-medium;
+        margin-bottom: 24px;
+        width: 100%;
+
+      }
+    }
+
+    .descubrir-container__tec {
+      gap: 20px;
+      flex-direction: column;
+      padding-top: 56px;
+      align-items: center;
+
+      .tec-item {
+        max-width: 350px;
+        max-height: 524px;
+      }
+    }
+
+    img {
+      margin-top: 43px;
+    }
+
+    .tec-item:nth-child(2) img {
+      margin-top: 21px;
+    }
+
+    .tec-item:nth-child(3) {
+      min-height: 524px;
+    }
+
+    .store-btns {
+      display: flex;
+      gap: 7px;
+      margin-top: 39px;
+
+      .str-btn {
+        max-width: 83px;
+        max-height: 31px;
+        margin: 0;
+        padding: 0;
+        border: none;
+
+        img {
+          margin: 0;
+          padding: 0;
+        }
+      }
+    }
+
+    .icons-grid {
+      padding: 79px 30px 99px 30px;
+      gap: 9px;
+      row-gap: 4px;
+      max-height: 524px;
+
+      img {
+        margin: 0;
+        width: 90px;
+        height: 90px;
+      }
+
+      img:nth-child(1) {
+        padding: 0px 4px 8px 4px;
+      }
+    }
+  }
+
+  .domotica-sections-wrapper {
+    width: 100%;
+  }
+
+  .domotica-nav-sticky-container {
+    top: 50px;
+    margin-top: 16px;
+    z-index: 100;
+
+    nav.domotica-nav.solar-nav {
+      margin-bottom: 32px; // igual que .solar-nav mobile
+      padding-top: 0; // override .solar-nav padding
+
+      .solar-nav__inner {
+        margin: 0 auto !important;
+        width: fit-content !important;
+        max-width: calc(100vw - 32px) !important; // Más ajustado para pantallas pequeñas
+        height: 54px !important; // Un poco más alto que 38 para que respire mejor, pero menos que 72
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 4px 8px !important;
+        border-radius: 50px !important;
+        background: $color-blanco !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+
+        .solar-pill {
+          padding: 0 14px !important; // Padding lateral más controlado
+          width: auto !important;
+          max-width: none !important; // Quitamos el límite de 120px de escritorio
+          min-width: unset !important;
+          height: 38px !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          border-radius: 50px !important;
+          font-size: 14px !important; // Texto más pequeño para que quepa
+          text-decoration: none !important;
+          color: $color-negro !important; // Cambiado a negro
+          white-space: nowrap !important;
+
+          &.is-active {
+            color: $color-blanco !important;
+          }
+        }
+      }
+    }
+  }
+
+  .domotica-section {
+    margin: 0;
+    padding-bottom: 96px; // igual que .solar-section mobile
+    scroll-margin-top: 120px;
+
+    .puertas-container,
+    .persianas-container,
+    .cancelas-container {
+      width: 100%;
+
+      h2 {
+        @include head-medium;
+      }
+
+      p {
+        @include paragraph-large;
+      }
+    }
+
+    .puertas-container .cards-container,
+    .persianas-container .cards-container,
+    .cancelas-container .cards-container {
+      padding-top: 0;
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      gap: 12px;
+      margin-top: 56px;
+      padding-bottom: 18px;
+      scroll-snap-type: x mandatory;
+      padding-left: 2px;
+      padding-right: 2px;
+
+      .card-item {
+        flex: 0 0 85%;
+        min-width: 320px;
+        min-height: 354px;
+        max-height: 354px !important;
+        scroll-snap-align: start;
+      }
+
+
+      .puertas-container .card-item img,
+      .persianas-container .card-item img,
+      .cancelas-container .card-item img {
+        width: 100%;
+        height: 206px;
+        display: block;
+      }
+    }
+
+    .domotica-section .cards-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .domotica-section .cards-container {
+      scrollbar-width: none;
+    }
+
+
+  }
+
+}

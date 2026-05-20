@@ -1,0 +1,43 @@
+// assets/scss/base/_layout.scss
+
+// Contenedor principal para Fixed Footer Reveal
+// Encapsula slider + main para animaciones y z-index
+.site-content {
+    position: relative;
+    z-index: 2;
+    background-color: $color-blanco;
+    // margin-bottom se aplica via JS para adaptarse a la altura del footer
+}
+
+.container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    //padding-right: 20px;
+    //padding-left: 20px;
+
+    // Versión Escritorio
+    @media (min-width: $bp-desktop) {
+        max-width: $container-desktop;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+
+    // Versión Tablet
+    @media (min-width: 1022px) and (max-width: #{$bp-desktop - 1px}) {
+        //max-width: $container-tablet;
+        max-width: 100%;
+        width: calc(100% - 96px);
+    }
+
+    @media (max-width: 1021px) {
+        max-width: 100%;
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+}
+
+body{
+    overflow-x: hidden;
+}

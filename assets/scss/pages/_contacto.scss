@@ -1,0 +1,51 @@
+/* ── Contacto: fondo blanco en el espacio superior ──────────────────────────*/
+.espacio-arriba-sin-slider-page-modificado {
+    background-color: $color-blanco;
+}
+
+/* ── Contacto: .container al 100% de ancho solo en móvil ────────────────────
+   Solo en esta página y solo en móvil se elimina el max-width del container
+   para que el formulario ocupe todo el ancho disponible.                      */
+.contacto-page .container-adaptado,
+.contacto-page .com-winduu-form.container {
+    @media (max-width: $bp-mobile-main) {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+.contacto-page .container-adaptado {
+    @media (max-width: $bp-tablet-main) {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* ── Contacto: botón enviar no desborda en móvil ─────────────────────────────*/
+.contacto-page .btn-formulario {
+    @media (max-width: $bp-mobile-main) {
+        width: 100%;
+    }
+}
+
+/* ── Contacto: ajuste de espacio arriba ──────────────────────────────────────
+   .com-winduu-form tiene su propio padding-top (90px escritorio / 64px tablet
+   / 48px móvil) que, sumado al espacio-arriba-sin-slider-page, ya alcanza
+   exactamente el espaciado de diseño. Se anula el padding-top de
+   .contenedor-paddings para evitar triple acumulación:
+
+   Escritorio → 160 px  (48 espacio-arriba-sin-slider + 90 com-winduu-form) + 22
+   Tablet     → 136 px  (72 + 64)
+   Móvil      → 112 px  (64 + 48)                                              */
+.contacto-page .contenedor-paddings {
+    padding-top: 22px; // Escritorio
+
+    @media (max-width: $bp-tablet-main) {
+        padding-top: 0; // Tablet
+    }
+
+    @media (max-width: $bp-mobile-main) {
+        padding-top: 0; // Móvil
+        padding-bottom: 0; // Móvil: 0 + 48(form pb) + 48(espacio-arriba) = 96px hasta footer
+    }
+}

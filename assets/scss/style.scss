@@ -1,0 +1,80 @@
+@import "abstracts/header-comment";
+
+// 1. Configuraciones
+@import "abstracts/variables";
+
+// 2. Base (Estilos globales y reseteo)
+@import "base/fonts";
+@import "base/reset";
+@import "base/typography";
+@import "base/layout";
+@import "base/clasesgenerales";
+
+// 3. Componentes (código BEM)
+@import "components/buttons";
+@import "components/header";
+@import "components/footer";
+@import "components/home";
+@import "components/h-slider";
+@import "components/h-slider-header";
+@import "components/h-slider-header-text";
+@import "components/h-slider-body";
+@import "components/premium-features";
+@import "components/v-slider";
+@import "components/COM02-cartas-transparentes";
+@import "components/COM03-plus-control";
+@import "components/COM04-testimonial-card";
+@import "components/COM05-beneficios";
+@import "components/encabezado-seccion";
+@import "components/COM06-solutions-showcase";
+@import "components/COM07-store-slider";
+@import "components/COM08-store-locator";
+@import "components/COM09-faq";
+@import "components/COM10-color-showcase";
+@import "components/COM11-winduu-form";
+@import "components/COM12-blog-cards";
+@import "components/COM13-cartas-descubre";
+@import "components/COM14-modal-solicitar-catalogo";
+@import "components/COM16_producto-detalle-imagen";
+@import "components/COM17_Producto_Prestaciones";
+@import "components/COM18_opciones_plus";
+@import "components/COM20-Banner-Producto-Negro";
+@import "components/COM23-Aperturas";
+@import "components/COM24-Glosario";
+@import "components/COM25-product-showcase";
+@import "components/COM26-panel-showcase";
+
+@import "components/COM29-product-grid";
+@import "components/modal-prestaciones";
+@import "components/modal-resistencia-viento";
+@import "components/COM15_Header_Productos";
+@import "components/modal-plus-control";
+@import "components/modal-plus-content";
+@import "components/modal-testimonial";
+@import "components/modal-video";
+@import "components/legal-pages";
+@import "components/_model-detalles-tecnicos";
+@import "components/model-detalles-tecnicos-split";
+@import "components/COM19-modal-tipos-producto";
+@import "components/modal-newsletter";
+
+// 4. Páginas específicas
+@import "pages/quienes-somos";
+@import "pages/sostenibilidad";
+@import "pages/nuestras-tiendas";
+@import "pages/calculadora";
+@import "pages/vidrios";
+@import "pages/domotica";
+@import "pages/cerramientos";
+@import "pages/profesionales";
+@import "pages/blog";
+@import "pages/archive-blog";
+@import "pages/proteccion-solar";
+@import "pages/puertas-aluminio-entrada";
+@import "pages/contacto";
+@import "pages/acabados-aluminio";
+@import "pages/acabados-pvc";
+@import "pages/decoracion-interior";
+@import "components/floating-nav";
+@import "pages/tienda";
+@import "pages/ventanas-aluminio";

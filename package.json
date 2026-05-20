@@ -1,0 +1,34 @@
+{
+  "name": "winduu-theme",
+  "version": "1.0.0",
+  "description": "Tema WordPress para Winduu",
+  "author": "vcstudio.me",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "WordPress",
+    "Theme",
+    "Winduu"
+  ],
+  "devDependencies": {
+    "autoprefixer": "^10.4.19",
+    "cssnano": "^7.0.1",
+    "postcss": "^8.4.38",
+    "postcss-cli": "^11.0.0",
+    "sass": "^1.77.0"
+  },
+  "scripts": {
+    "watch": "sass --watch assets/scss/style.scss:style.css --style expanded --source-map",
+    "build": "sass assets/scss/style.scss:style.css --style expanded --no-source-map && postcss style.css --replace --no-map",
+    "compile:dev": "sass assets/scss/style.scss:style.css --style expanded --source-map"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 3 versions",
+    "ie >= 10",
+    "Edge >= 12",
+    "Firefox >= 20",
+    "Chrome >= 20",
+    "Safari >= 7",
+    "iOS >= 7"
+  ]
+}

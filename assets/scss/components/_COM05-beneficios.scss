@@ -1,0 +1,195 @@
+.com-beneficios {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.com-beneficios__header {
+  max-width: 702px;
+  margin-bottom: 96px;
+}
+
+.com-beneficios__title {
+  @include head-large;
+  color: $color-negro;
+  margin: 0 0 36px;
+}
+
+.com-beneficios__intro {
+  @include paragraph-xlarge;
+  color: $color-texto-alt;
+}
+
+.com-beneficios__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.com-beneficios__card {
+  border: 1px solid var(--com-beneficios-card-border, var(--com-beneficios-card-bg, #FFFFFF));
+  border-radius: 18px;
+  padding: 55px 56px;
+  background: var(--com-beneficios-card-bg, $color-blanco);
+  box-sizing: border-box;
+  filter: drop-shadow(1px 2px 3px rgba(26, 26, 26, 0.1))
+}
+
+.com-beneficios__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--com-beneficios-icon-bg, $color-gris-claro);
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  color: var(--com-beneficios-icon-color, $color-negro);
+}
+
+.com-beneficios__icon--plain {
+  width: auto;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  justify-items: left;
+  margin-bottom: 36px;
+}
+
+.com-beneficios__icon--plain img,
+.com-beneficios__icon--plain svg {
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+.com-beneficios__icon img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.com-beneficios__icon-placeholder {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: $color-gris-oscuro;
+}
+
+.com-beneficios__card-title {
+  @include head-medium;
+  color: var(--com-beneficios-card-title-color, $color-negro);
+  margin: 0 0 12px;
+}
+
+.com-beneficios__card-text {
+  @include paragraph-large;
+  color: var(--com-beneficios-card-text-color, $color-texto-alt);
+  margin: 0;
+}
+
+.encabezado-seccion {
+  max-width: 100% !important;
+  overflow: hidden;
+
+  .titulo-seccion {
+    max-width: 100%;
+    /* Forzar a que permita saltos de línea para que el título sea responsive*/
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 1333px) {
+
+  .com-beneficios__grid {
+    gap: 23px;
+  }
+
+  .com-beneficios__card {
+    border-radius: 12px;
+    padding: 35px 42px;
+  }
+
+  .com-beneficios__card-title {
+    @include head-xsmall;
+  }
+
+  .com-beneficios__card-text {
+    @include paragraph-small;
+  }
+}
+
+@media (max-width: 1194px) {
+ .com5-beneficio-puertas .titulo-seccion{
+  max-width: 389px;
+ }
+ 
+  .com-beneficios {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .com-beneficios__header {
+    max-width: 537px;
+    margin-bottom: 64px;
+  }
+
+  .com-beneficios__title {
+    @include head-medium;
+    margin: 0 0 30px;
+      //max-width: 389px;
+  }
+
+  .com-beneficios__intro {
+    @include paragraph-large;
+  }
+.com-beneficios__grid {
+    gap: 23px;
+  }
+  .com-beneficios__card {
+    border-radius: 12px;
+    padding: 35px 42px;
+  
+  }
+
+  .com-beneficios__card-title {
+    @include head-xsmall;
+  }
+
+  .com-beneficios__icon--plain {
+    margin-bottom: 20px;
+  }
+
+  .com-beneficios__card-text {
+    @include paragraph-small;
+  }
+}
+@media (max-width: 886px) {
+   .com5-beneficio-puertas .titulo-seccion{
+  max-width: 100%;
+  padding: 0px;
+ }
+
+  .com-beneficios {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .com-beneficios__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+    .com-beneficios__title {
+    @include head-medium;
+    margin: 0 0 24px;
+    //padding-right:100px;
+  }
+    .com-beneficios__header {
+    max-width: 100%;
+    margin-bottom: 56px;
+  }
+    .com-beneficios__card-title {
+          margin: 0 0 8px;
+    }
+    .com-beneficios__icon {
+      margin-bottom:18px;
+    }
+}

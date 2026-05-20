@@ -1,0 +1,854 @@
+$color-verde: #7C877C;
+
+.cerramientos-wrapper {
+  z-index: 10;
+  width: 100%;
+  background-color: $color-blanco;
+  position: relative;
+
+  p {
+    @include paragraph-xlarge;
+  }
+
+  h2 {
+    @include head-large;
+  }
+
+  h3 {
+    @include head-medium;
+  }
+
+  h4 {
+    @include head-small;
+  }
+
+  .hero-toggle-btn {
+    display: none !important;
+  }
+
+  // Corrección de especificidad: evita que las reglas globales de h3/p
+  // sobreescriban las clases del componente COM05-beneficios
+  .com-beneficios__card-text {
+    @include paragraph-large;
+  }
+
+  .com-beneficios .titulo-seccion {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  .com-beneficios__icon--plain {
+    height: 52px;
+
+    img {
+      width: 52px;
+      height: 52px;
+    }
+  }
+
+  @media (max-width: 1333px) {
+    .com-beneficios__card-title {
+      @include head-xsmall;
+    }
+
+    .com-beneficios__card-text {
+      @include paragraph-small;
+    }
+  }
+
+  .text-center {
+    text-align: left;
+    margin-bottom: 90px;
+  }
+
+  /* HERO */
+
+  .hero-mobile-only-image {
+    display: none;
+  }
+
+  .hero-cerramientos {
+    position: relative;
+    width: 100%;
+    height: clamp(834px, 53vw + 201px, 1117px);
+    margin: 0 auto;
+    overflow: hidden;
+
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      color: #fff;
+
+      .hero-glass {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-left: 162px;
+        position: absolute;
+        bottom: 128px;
+        width: 748px;
+        height: auto;
+        box-sizing: border-box;
+        padding: 40px;
+        gap: 30px;
+        background: rgba(255, 255, 255, 0.10);
+        backdrop-filter: blur(10px);
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: left 0.3s ease;
+
+        h2 {
+          margin: 0 0 0 0;
+        }
+
+        p {
+          margin: 0 0 0 0;
+          padding-top: 20px;
+          padding-bottom: 20px;
+        }
+
+        a {
+          width: 253px;
+          height: 52px;
+        }
+      }
+    }
+  }
+
+  .floating-nav-sticky-container {
+    margin-top: 0;
+  }
+
+  // Navegación Pill
+  .pill-nav-center {
+    width: 367px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+    background: #eeeeee;
+    border-radius: 999px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 90px;
+
+    .pill {
+      @include button-text;
+      height: 52px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 500;
+      text-decoration: none;
+      color: #222;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #d5d5d5;
+      }
+
+      &.active {
+        background-color: $color-verde;
+        color: $color-blanco;
+      }
+    }
+  }
+
+
+  // ─── ESTILOS COMPARTIDOS (vallas + barandillas) ────────────────────────────
+
+  .section-vallas {
+    padding-top: 48px;
+    margin-bottom: 160px;
+  }
+
+  .section-barandillas {
+    padding-top: 48px;
+  }
+
+  .intro-block {
+    margin-bottom: 96px;
+
+    h2 {
+      max-width: 574px;
+      margin-bottom: 36px;
+    }
+
+    p {
+      max-width: 692px;
+    }
+  }
+
+  .featured-image-wide {
+    margin-bottom: 180px;
+    position: relative;
+    overflow: hidden;
+
+    .featured-slider {
+      width: 100%;
+      height: 100%;
+
+      .swiper-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+    }
+
+    .featured-slider__prev,
+    .featured-slider__next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      @include btn-blur;
+      border: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, color 0.3s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+
+      &:focus {
+        outline: none;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: $color-lima;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          color: $color-negro;
+        }
+      }
+    }
+
+    .featured-slider__prev {
+      left: 24px;
+    }
+
+    .featured-slider__next {
+      right: 24px;
+    }
+  }
+
+  .mt-large {
+    margin-bottom: 96px;
+  }
+
+  // Productos
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .product-card {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    background: $color-gris-frio;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    h3 {
+      @include head-medium;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+
+    .card-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      flex-shrink: 0;
+      background: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    .card-footer {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      overflow: hidden;
+      min-height: 0;
+
+      .label {
+        @include paragraph-large;
+        color: $color-texto-alt;
+        flex-grow: 1;
+        overflow: hidden;
+        display: -webkit-box;
+      }
+
+      .link-arrow {
+        @include detail-text;
+        color: $color-verde;
+        text-transform: uppercase;
+        text-decoration: none;
+        font-weight: 500;
+        flex-shrink: 0;
+        margin-top: 24px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    }
+  }
+
+
+}
+
+
+
+/* ─── TABLET ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: $bp-tablet-main) {
+  .cerramientos-wrapper {
+
+    h2 {
+      @include head-medium;
+    }
+
+    h3 {
+      @include head-xsmall;
+    }
+
+    h4 {
+      @include head-xsmall;
+    }
+
+    p {
+      @include paragraph-large;
+    }
+
+    .hero-cerramientos {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      overflow: hidden;
+
+      .hero-content {
+        position: absolute;
+        max-width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+
+        .hero-glass {
+          bottom: 64px;
+          margin-left: 45px;
+          width: 748px;
+          height: 340px;
+          padding-bottom: 0px;
+
+          h2 {
+            @include head-large;
+            padding: 20px;
+            width: auto;
+            margin-top: 20px;
+          }
+
+          p {
+            @include paragraph-large;
+            width: auto;
+            margin: 0;
+            padding: 20px;
+          }
+
+          a {
+            margin-left: 20px;
+            margin-bottom: 80px;
+          }
+        }
+      }
+    }
+
+    .hero-cerramientos .hero-bg-image {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+    }
+
+    .hero-cerramientos .hero-bg-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      display: block;
+    }
+
+    // Gap hero → floating nav (tablet: 128px total)
+    .floating-nav-wrapper {
+      padding-top: 24px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .pill-nav-center {
+      width: 367px;
+      height: 72px;
+      margin: 0 auto 64px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F3F3F3;
+      border-radius: 50px;
+    }
+
+    .featured-image-wide {
+      width: 100%;
+      max-width: 1098px;
+      height: 432px;
+      margin: 0 auto 128px auto;
+    }
+
+    .featured-image-wide img,
+    .featured-image-wide .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .intro-block {
+      margin-bottom: 64px;
+
+      h2 {
+        @include head-medium;
+        width: 405px;
+        margin: 0;
+      }
+
+      p {
+        @include paragraph-large;
+        width: 537px;
+        margin-top: 30px;
+      }
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 350px));
+      justify-content: center;
+      gap: 24px;
+
+    }
+
+    .product-card {
+      width: 100%;
+      max-width: 350px;
+      height: auto;
+      padding: 30px;
+      box-sizing: border-box;
+      margin: 0 auto;
+      overflow: hidden;
+
+      h3 {
+        @include head-xsmall;
+      }
+    }
+
+    .card-image {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+    }
+
+    .mt-large {
+      margin-bottom: 64px;
+
+      h2 {
+        width: 440px;
+        height: 100px;
+        margin: 0;
+      }
+    }
+
+  }
+}
+
+
+/* ─── MÓVIL ───────────────────────────────────────────────────────────────── */
+
+@media (max-width: $bp-mobile-main) {
+
+  .cerramientos-wrapper {
+
+    h2 {
+      @include head-medium;
+    }
+
+    h3 {
+      @include head-xsmall;
+    }
+
+    h4 {
+      @include head-xsmall;
+    }
+
+    p {
+      @include paragraph-large;
+    }
+
+    // Gap hero → floating nav (móvil: 96px total)
+    .floating-nav-wrapper {
+      padding-top: 80px;
+    }
+
+    .hero-cerramientos {
+      position: relative;
+      width: 100% !important;
+      height: 844px !important;
+      left: 0 !important;
+      transform: none !important;
+      overflow: hidden;
+      margin-top: 0 !important;
+
+      .hero-bg-image,
+      .hero-bg-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover !important;
+      }
+
+      .hero-content {
+        position: absolute !important;
+        inset: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        display: flex;
+        flex-direction: column;
+
+        .hero-glass {
+          position: absolute !important;
+          inset: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: flex-start;
+          padding: 88px 80px 40px 20px;
+          gap: 24px;
+          margin-left: 0;
+          background: rgba(0, 0, 0, 0.2) !important;
+          backdrop-filter: blur(25px) !important;
+          -webkit-backdrop-filter: blur(25px) !important;
+          border-radius: 0 !important;
+          border: none !important;
+          transition: all 0.5s ease;
+
+          &.glass-hidden {
+            background: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+
+            h2,
+            p,
+            .botones-estandar {
+              opacity: 0;
+              pointer-events: none;
+            }
+          }
+
+          h2 {
+            margin: 0;
+            @include head-large;
+            color: $color-blanco;
+            font-size: 48px;
+            line-height: 1.1;
+            padding: 0;
+            transition: opacity 0.3s ease;
+          }
+
+          p {
+            margin: 0;
+            @include paragraph-large;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 20px;
+            padding: 0;
+            transition: opacity 0.3s ease;
+          }
+
+          .botones-estandar {
+            width: auto;
+            min-width: 253px;
+            height: 52px;
+            padding: 0 24px;
+            margin-left: 0;
+            transition: opacity 0.3s ease;
+          }
+        }
+
+        .hero-toggle-btn {
+          position: absolute;
+          bottom: 40px;
+          left: 20px;
+          width: 52px;
+          height: 52px;
+          padding: 0;
+          display: flex !important;
+          align-items: center;
+          justify-content: center;
+          background: rgba(255, 255, 255, 0.10);
+          backdrop-filter: blur(1px);
+          -webkit-backdrop-filter: blur(1px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 50%;
+          color: white;
+          cursor: pointer;
+          z-index: 100;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.1);
+          }
+
+          &.is-active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0.95);
+          }
+
+          &__icon-media,
+          &__icon-text {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+
+            img {
+              display: block;
+              width: 100%;
+              height: 100%;
+            }
+          }
+
+          &__icon-text {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .floating-nav-sticky-container nav.floating-nav {
+      margin-bottom: 0;
+      padding-top: 0;
+    }
+
+    .hero-cerramientos.is-media-mode .hero-content .hero-toggle-btn__icon-media {
+      display: none;
+    }
+
+    .hero-cerramientos.is-media-mode .hero-content .hero-toggle-btn__icon-text {
+      display: inline-flex;
+    }
+
+    .hero-mobile-only-image {
+      display: none;
+    }
+
+    .intro-block {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto 48px auto;
+    }
+
+    .intro-block h2 {
+      width: 100%;
+      max-width: 350px;
+      height: 44px;
+      line-height: 44px;
+      margin: 0;
+    }
+
+    .intro-block p {
+      width: 100%;
+      max-width: 350px;
+      line-height: 28px;
+      margin-top: 24px;
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+
+    /* Caso Barandillas */
+    .section-barandillas .intro-block.barandillas p {
+      height: auto !important;
+    }
+
+    .mt-large {
+      margin-bottom: 48px;
+
+      h2 {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        margin: 0;
+      }
+
+      p {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+      }
+    }
+
+    .mt-large.barandillas {
+      h2 {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        margin: 0;
+      }
+
+      p {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+      }
+    }
+
+    .section-vallas {
+      margin-bottom: 128px;
+      @include paragraph-small;
+    }
+
+
+
+    .pill-nav-center {
+      width: 260px;
+      height: 60px;
+      padding: 10px 10px;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .pill-nav-center .pill {
+      @include paragraph-small;
+      white-space: nowrap;
+      height: 38px !important;
+      padding: 0 16px;
+    }
+
+    .pill-nav-center .pill.active {
+      height: 38px;
+      padding: 0 16px;
+      width: auto;
+    }
+
+    .products-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      margin: 0 auto;
+      padding: 0;
+      overflow: visible;
+
+    }
+
+
+
+    .com-beneficios .titulo-seccion {
+      white-space: wrap;
+    }
+
+    .product-card {
+      width: 100%;
+      max-width: 350px;
+      height: auto;
+      margin: 0 auto;
+
+      h3 {
+        @include head-xsmall;
+      }
+
+      .card-footer {
+        .label {
+          @include paragraph-small;
+        }
+      }
+    }
+
+    .text-center {
+      margin-top: 70px;
+      margin-bottom: 30px;
+    }
+
+    .featured-image-wide {
+      width: 100%;
+      max-width: 350px;
+      height: 432px;
+      margin: 0 auto 48px auto;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .featured-image-wide img,
+    .featured-image-wide .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-color: #f3f3f3;
+      display: block;
+    }
+
+
+  }
+}

@@ -1,0 +1,967 @@
+body.page-template-page-proteccion-solar {
+  background-color: $color-blanco;
+  overflow-x: clip;
+}
+
+.site-content,
+.site-main {
+  overflow: visible !important;
+}
+
+.proteccion-solar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+
+  #persianas {
+    padding-bottom: 118px;
+  }
+
+  #persianas,
+  #mallorquinas,
+  #mosquiteras {
+    scroll-margin-top: 216px;
+  }
+}
+
+.solar-sections-wrapper {
+  padding-top: 70px;
+}
+
+/* ===========================
+  HERO (misma lógica que Domótica: full width + caja)
+=========================== */
+.solar-hero {
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+
+  .solar-hero__container {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 130px;
+  }
+
+  .solar-hero__box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 748px;
+    padding: 55px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+
+
+    @media (max-width: $bp-tablet-main) {
+      min-height: 444px;
+    }
+
+    .solar-hero__title {
+      @include head-large;
+      color: $color-blanco;
+      margin-bottom: 36px;
+    }
+
+    .solar-hero__text {
+      @include paragraph-xlarge;
+      color: $color-gris-frio;
+      margin-bottom: 48px;
+      max-width: 636px;
+
+      @media (max-width: $bp-tablet-main) {
+        margin-bottom: 48px;
+      }
+    }
+
+    .solar-hero__cta {
+      height: 52px;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+  }
+}
+
+// Toggle — hidden on desktop/tablet
+.solar-hero__media-duplicate {
+  display: none;
+}
+
+.solar-hero__view-toggle {
+  display: none;
+}
+
+.solar-hero__view-toggle-icon,
+.solar-hero__view-toggle-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.solar-hero__view-toggle-text {
+  display: none;
+}
+
+.solar-hero__view-toggle-image--media {
+  width: 17px;
+  height: 15px;
+  display: block;
+}
+
+.solar-hero__view-toggle-image--text {
+  width: 12px;
+  height: 14px;
+  display: block;
+}
+
+.solar-hero__img {
+  display: none;
+}
+
+/* ===========================
+  SISTEMA STICKY NAV (Basado en domótica)
+=========================== */
+.solar-sections-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.solar-nav-sticky-container {
+  position: sticky;
+  top: 50px;
+  /* Ajuste altura flotante */
+  z-index: 100;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+
+  &.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+  }
+
+
+  nav.solar-nav {
+    pointer-events: auto;
+    margin-bottom: 48px;
+    padding: 0 !important;
+    padding-top: 20px !important;
+    display: flex;
+    justify-content: center;
+
+    .solar-nav__inner {
+      width: 493px;
+      padding: 8.5px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      border-radius: 50px;
+      background: $color-blanco;
+      height: 72px;
+
+      .solar-pill {
+        @include button-text;
+        text-decoration: none;
+        color: $color-gris-oscuro;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 52px;
+        padding: 16px 30px;
+        border-radius: 50px;
+        transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+        &:hover {
+          background: #F9F8F6;
+          color: $color-negro;
+        }
+      }
+
+      a[href="#persianas"].is-active {
+        background-color: #9d84a3;
+        color: $color-blanco;
+      }
+
+      a[href="#mallorquinas"].is-active {
+        background-color: #9d84a3;
+        color: $color-blanco;
+      }
+
+      a[href="#mosquiteras"].is-active {
+        background-color: #9d84a3;
+        color: $color-blanco;
+      }
+    }
+  }
+}
+
+/* ===========================
+  SECCIONES
+=========================== */
+.solar-section {
+  margin: 0 auto;
+  padding-bottom: 0;
+
+  &--mallorquinas,
+  &--mosquiteras {
+    padding-top: 180px;
+  }
+
+  .solar-section__inner {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .solar-section__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 692px;
+    margin-bottom: 96px;
+
+    h2 {
+      @include head-large;
+      color: $color-negro;
+      margin-bottom: 36px;
+    }
+
+    p {
+      @include paragraph-xlarge;
+      color: $color-texto-alt;
+    }
+  }
+}
+
+/* ===========================
+  CARDS (3 columnas desktop)
+=========================== */
+.solar-cards {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+
+}
+
+.solar-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 527px;
+  max-width: 455px;
+  overflow: hidden;
+  background: $color-blanco;
+
+  .solar-card__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+
+  .solar-card__body {
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      @include head-medium;
+      color: $color-negro;
+      margin: 0 0 18px 0;
+    }
+
+    p {
+      @include paragraph-large;
+      color: $color-texto-alt;
+      max-width: 376px;
+      margin: 0 0 18px 0;
+    }
+
+    .solar-card__btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+
+      span {
+        color: $color-rosa;
+        font-size: $fs-detail-small;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      img {
+        display: block;
+        transition: transform 0.2s ease;
+      }
+
+      &:hover img {
+        transform: translateX(2px);
+      }
+    }
+  }
+
+}
+
+/* ===========================
+  BLOQUE “UNA SOLUCIÓN…”
+=========================== */
+.solar-solution {
+  padding-bottom: 0;
+
+
+  .solar-solution__left {
+    width: 50%;
+
+    h2 {
+      @include head-large;
+      color: $color-negro;
+      margin-bottom: 36px;
+    }
+
+    p {
+      @include paragraph-xlarge;
+      color: $color-texto-alt;
+
+    }
+  }
+
+
+
+  .solar-features {
+    margin-top: 96px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    justify-content: space-between;
+  }
+
+  .solar-feature {
+    max-width: 332px;
+    min-height: 396px;
+    padding: 56px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: $color-gris-frio;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    img {
+      width: auto !important;
+      height: auto !important;
+      margin-bottom: 36px;
+      flex: 0 0 auto;
+    }
+
+    h3 {
+      @include head-medium;
+      color: $color-negro;
+      margin: 0 0 12px 0;
+    }
+
+    p {
+      @include paragraph-large;
+      color: $color-texto-alt;
+      margin: 0;
+    }
+  }
+}
+
+/* ===========================
+  MOSQUITERAS (SHOWCASE + TABS)
+=========================== */
+.solar-showcase {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  .solar-showcase__frame {
+    position: relative;
+    border-radius: 18px;
+    background: $color-gris-frio;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 57px 59px;
+    width: 100%;
+    aspect-ratio: 1404 / 907;
+    overflow: hidden;
+  }
+
+  .solar-showcase__img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    display: block;
+    object-fit: contain;
+
+    transition: opacity 0.2s ease;
+
+    &.is-fading {
+      opacity: 0;
+    }
+  }
+
+  .solar-tabs {
+    position: absolute;
+    left: 59px;
+    bottom: 57px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+  }
+
+  .solar-tab {
+    @include paragraph-small;
+    font-weight: $fw-medium;
+    white-space: nowrap;
+
+    border: 0;
+    background: $color-blanco;
+    color: rgba($color-negro, 0.55);
+
+    display: inline-flex;
+    align-items: center;
+
+    height: 52px;
+    padding: 0 22px;
+    border-radius: 12px;
+
+    line-height: 1;
+    cursor: pointer;
+
+    background: $color-blanco;
+    box-shadow: 0px 2.26698px 4.53396px rgba(29, 28, 27, 0.04);
+    backdrop-filter: blur(5.1007px);
+
+    transition:
+      color 0.15s ease,
+      background 0.15s ease;
+
+    &:hover {
+      background: #F9F8F6;
+    }
+
+    &.is-active {
+      background: $color-negro;
+      color: $color-rosa;
+      transform: none;
+    }
+  }
+}
+
+/* ===========================
+  FAQ WRAPPER (COM09 ya trae estilos)
+=========================== */
+.solar-faq {
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 90px;
+}
+
+/* ===========================
+  TABLET
+=========================== */
+@media (max-width: $bp-tablet-main) {
+  .solar-sections-wrapper {
+    padding-top: 48px;
+  }
+
+  .solar-hero .solar-hero__container {
+    padding-bottom: 64px;
+  }
+
+  .solar-hero {
+    object-fit: cover;
+
+    .solar-hero__box {
+      padding: 56px;
+      background-color: rgba($color-blanco, 0.14);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+
+      .solar-hero__title {
+        @include head-large;
+      }
+
+      .solar-hero__text {
+        @include paragraph-large;
+        margin-bottom: 48px;
+      }
+    }
+  }
+
+  .solar-nav-sticky-container {
+    top: 50px;
+
+
+    nav.solar-nav {
+      margin-bottom: 48px;
+    }
+  }
+
+  .proteccion-solar #persianas {
+    padding-bottom: 64px;
+  }
+
+  .solar-section {
+
+    &--mallorquinas,
+    &--mosquiteras {
+      padding-top: 128px;
+    }
+
+    .solar-section__header {
+      margin-bottom: 64px;
+
+      h2 {
+        @include head-medium;
+        margin-bottom: 30px;
+      }
+
+      p {
+        @include paragraph-large;
+        max-width: 537px;
+      }
+    }
+  }
+
+  .solar-card {
+    max-width: 350px;
+    min-height: 415px;
+
+    .solar-card__body {
+      h3 {
+        @include head-xsmall;
+      }
+
+      p {
+        @include paragraph-xsmall;
+        max-width: 260px;
+      }
+    }
+  }
+
+  .solar-solution {
+    margin-top: 0;
+    padding-top: 64px;
+
+    .solar-solution__left {
+      max-width: 537px;
+      width: 100%;
+
+      h2 {
+        @include head-medium;
+        width: 100%;
+
+      }
+
+      p {
+        @include paragraph-large;
+        width: 100%;
+
+      }
+    }
+
+    .solar-features {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 23px;
+      margin-top: 64px;
+      min-height: 292px;
+    }
+
+    .solar-feature {
+      width: 100%;
+      min-height: 292px;
+      padding: 36px 42px;
+
+      h3 {
+        @include head-xsmall;
+      }
+
+      p {
+        @include paragraph-small;
+      }
+
+      >img {
+        margin-bottom: 20px;
+      }
+    }
+  }
+
+  .solar-section--mallorquinas,
+  .solar-section--mosquiteras {
+    margin-bottom: 0;
+  }
+
+  .solar-showcase {
+    .solar-showcase__frame {
+      padding: 44px 28px 110px;
+    }
+
+    .solar-tabs {
+      left: 28px;
+      bottom: 26px;
+      gap: 12px;
+    }
+  }
+
+  .solar-faq {
+    padding-top: 64px;
+  }
+}
+
+/* ===========================
+  MOBILE (cards como carrusel tipo Domótica)
+=========================== */
+@media (max-width: $bp-mobile-main) {
+
+  .solar-sections-wrapper {
+    padding-top: 28px;
+  }
+
+  .proteccion-solar {
+
+    #persianas,
+    #mallorquinas {
+      scroll-margin-top: 172px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+
+    #mosquiteras {
+      scroll-margin-top: 172px;
+      padding-top: 48px;
+    }
+  }
+
+  .solar-hero {
+    height: 844px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba($color-negro, 0.1);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .solar-hero__container {
+      align-items: flex-start;
+    }
+
+    .solar-hero__box {
+      margin: 0;
+      padding: 88px 0 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: none;
+
+      .solar-hero__title {
+        @include head-medium;
+        color: $color-blanco;
+        margin-bottom: 24px;
+      }
+
+      .solar-hero__text {
+        @include paragraph-large;
+        color: rgba($color-blanco, 0.78);
+        margin-bottom: 36px;
+        max-width: none;
+      }
+    }
+
+    .solar-hero__media-duplicate {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .solar-hero__view-toggle {
+      position: absolute;
+      left: 20px;
+      bottom: 36px;
+      z-index: 3;
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 8px rgba(29, 28, 27, 0.04);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+      color: $color-blanco;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    &.is-media-mode .solar-hero__box {
+      display: none;
+      pointer-events: none;
+    }
+
+    &.is-media-mode::before {
+      display: none;
+    }
+
+    &.is-media-mode .solar-hero__media-duplicate {
+      display: block;
+    }
+
+    &.is-media-mode .solar-hero__view-toggle-icon {
+      display: none;
+    }
+
+    &.is-media-mode .solar-hero__view-toggle-text {
+      display: inline-flex;
+    }
+  }
+
+  .solar-nav-sticky-container {
+    top: 50px;
+    margin-top: 16px;
+    z-index: 100;
+
+    nav.solar-nav {
+      margin-bottom: 48px;
+
+      .solar-nav__inner {
+        height: 60px;
+        gap: 4px;
+        padding: 8px;
+
+        .solar-pill {
+          flex: 1;
+          justify-content: center;
+          padding: 8px 16px;
+          height: 38px;
+        }
+      }
+    }
+  }
+
+  .solar-section {
+
+
+
+    .solar-section__header {
+      margin-bottom: 56px;
+
+      h2 {
+        @include head-medium;
+        margin-bottom: 24px;
+      }
+
+      p {
+        @include paragraph-large;
+        max-width: none;
+      }
+    }
+  }
+
+  .solar-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 36px;
+  }
+
+  .solar-card {
+    max-width: 350px;
+
+    .solar-card__body {
+      max-width: 260px;
+      height: 172px;
+
+      h3 {
+        @include head-xsmall;
+      }
+
+      p {
+        @include paragraph-xsmall;
+
+      }
+    }
+
+    .solar-card__view-toggle {
+      position: absolute;
+      left: 20px;
+      bottom: calc(172px + 20px); // above the body area
+      z-index: 3;
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 8px rgba(29, 28, 27, 0.04);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+      color: $color-blanco;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    &.is-media-mode .solar-card__body {
+      display: none;
+      pointer-events: none;
+    }
+
+    &.is-media-mode .solar-card__media-duplicate {
+      display: block;
+    }
+
+    &.is-media-mode .solar-card__view-toggle-icon {
+      display: none;
+    }
+
+    &.is-media-mode .solar-card__view-toggle-text {
+      display: inline-flex;
+    }
+  }
+
+  .solar-solution {
+    padding-bottom: 48px;
+
+
+    .solar-solution__grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .solar-solution__left {
+      h2 {
+        @include head-medium;
+        margin-bottom: 24px;
+      }
+
+      p {
+        @include paragraph-large;
+
+      }
+    }
+
+    .solar-features {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 56px;
+      justify-items: center;
+      width: 100%;
+    }
+
+    .solar-feature {
+      min-width: 350px;
+      min-height: 242px;
+      max-height: 242px;
+      padding: 36px 42px;
+
+      >img {
+        margin-bottom: 18px;
+      }
+
+      h3 {
+        @include head-xsmall;
+        margin-bottom: 8px;
+      }
+
+      p {
+        @include paragraph-small;
+      }
+    }
+  }
+
+  .solar-section--mallorquinas,
+  .solar-section--mosquiteras {
+    margin-bottom: 0;
+  }
+
+  .solar-showcase {
+    min-height: 279px;
+
+    .solar-showcase__frame {
+      padding: 18px 18px 92px;
+      min-height: 279px;
+    }
+
+    .solar-tabs {
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      margin-right: -20px;
+      margin-left: -20px;
+      padding-right: 20px;
+      padding-left: 20px;
+      gap: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+
+      &::-webkit-scrollbar {
+        height: 0;
+      }
+    }
+
+    .solar-tab {
+      flex: 0 0 auto;
+      @include paragraph-xsmall;
+      padding: 8px 18px;
+      height: 36px;
+
+      border-radius: 8px;
+
+    }
+  }
+
+  .solar-faq {
+    padding-top: 48px;
+    margin-bottom: 48px;
+  }
+
+  .solar-nav-sticky-container nav.solar-nav .solar-nav__inner .solar-pill {
+    @include paragraph-small;
+  }
+}

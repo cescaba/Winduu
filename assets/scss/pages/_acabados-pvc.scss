@@ -1,0 +1,181 @@
+// assets/scss/pages/_acabados-pvc.scss
+// Los estilos compartidos de acabados viven en _acabados-aluminio.scss.
+// Aqui dejamos solo lo especifico de PVC para evitar overrides entre paginas.
+
+.pvc-advantages__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pvc-adv-card {
+  background: $color-gris-frio;
+  border-radius: 18px;
+  padding: 36px 30px;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+
+  h3 {
+    @include head-medium;
+    margin-bottom: 18px;
+  }
+
+  p {
+    @include paragraph-large;
+    color: $color-texto-alt;
+    margin-top: 0;
+  }
+
+  &__media {
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    aspect-ratio: 1 / 1;
+
+    img {
+      width: 396px;
+      height: 396px;
+      object-fit: cover;
+    }
+  }
+
+  &__btn {
+    margin-top: 24px;
+    font-family: $font-primary;
+    font-size: $fs-p-xsmall;
+    line-height: 20px;
+    font-weight: $fw-medium;
+    align-self: flex-start;
+    background: $color-lima;
+    color: $color-negro;
+    padding: 2px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+    letter-spacing: 8%;
+
+    &:hover {
+      background-color: #7FB502;
+    }
+  }
+}
+
+.pvc-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 64px 20px;
+  max-height: 540px;
+  overflow-y: hidden;
+}
+
+.pvc-swatch {
+  display: flex;
+  flex-direction: column;
+
+  img {
+    width: 100%;
+    aspect-ratio: 265 / 284;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 18px;
+  }
+
+  p {
+    @include detail-text-small;
+    color: $color-gris-oscuro;
+    margin-bottom: 2px;
+  }
+
+  h3 {
+    @include head-medium;
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: $bp-tablet-main) {
+  .pvc-advantages__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pvc-adv-card {
+    min-height: 524px;
+
+    h3 {
+      @include head-xsmall;
+    }
+
+    p {
+      @include paragraph-small;
+    }
+  }
+
+  .pvc-swatches {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px 20px;
+    max-height: 430px;
+    overflow-y: hidden;
+  }
+
+  .pvc-swatch {
+    img {
+      border-radius: 12px;
+    }
+
+    h3 {
+      @include head-xsmall;
+    }
+  }
+}
+
+@media (max-width: $bp-mobile-main) {
+  .pvc-advantages__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pvc-adv-card {
+    max-width: 350px;
+    margin: auto;
+
+    h3 {
+      @include head-xsmall;
+    }
+
+    p {
+      @include paragraph-small;
+    }
+  }
+
+  .pvc-swatches {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+    scroll-snap-type: x mandatory;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .pvc-swatch {
+    flex: 0 0 180px;
+    scroll-snap-align: start;
+
+    img {
+      border-radius: 24px;
+      aspect-ratio: 1 / 1;
+    }
+
+    h3 {
+      @include paragraph-large;
+      font-size: 16px;
+    }
+  }
+}
+
+.pvc-adv-card.js-modal-video-trigger {
+  cursor: pointer;
+}

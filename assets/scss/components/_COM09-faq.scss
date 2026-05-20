@@ -1,0 +1,152 @@
+.com-faq {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.com-faq__header--title-only .titulo-seccion {
+  margin-bottom: 0;
+}
+
+.com-faq__item {
+  border-bottom: 1px solid #ECECEC;
+}
+
+.com-faq__item:last-child {
+  border-bottom: none;
+}
+
+.com-faq__item:last-child .com-faq__question {
+  padding-bottom: 0;
+}
+
+.com-faq__item:last-child .com-faq__answer p {
+  padding-top: 36px;
+  margin-bottom: 0;
+}
+
+.com-faq__item:first-child .com-faq__question {
+  padding-top: 0;
+}
+
+.com-faq__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36px 0 35px 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: $color-negro;
+}
+
+.com-faq__question-text {
+  @include paragraph-xlarge;
+}
+
+.com-faq__icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  padding: 7px 3.67px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  color: $color-negro;
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.com-faq__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.com-faq__answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+}
+
+.com-faq__answer p {
+  @include paragraph-xlarge;
+  color: #A9A8A7;
+  margin: 0 0 36px;
+}
+
+.com-faq__item.is-open .com-faq__icon {
+  transform: rotate(180deg);
+  color: $color-gris-medio;
+}
+
+@media (max-width: 1194px) {
+  .faq {
+    width: calc(100% - 96px);
+
+    .container {
+      width: 100%;
+    }
+  }
+
+  .com-faq {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .com-faq__header--title-only .titulo-seccion {
+    margin-bottom: 0;
+  }
+
+  .com-faq__question {
+    padding: 24px 0 23px 0;
+  }
+
+  .com-faq__question-text {
+    @include paragraph-large;
+  }
+.is-open .com-faq__answer {
+  margin-top:-11px;
+}
+  .com-faq__answer p {
+    @include paragraph-large;
+    margin: 0 0 23px;
+  }
+  .com-faq__item:last-child .com-faq__answer p {
+  padding-top:24px;
+  margin-bottom: 0;
+}
+}
+
+@media (max-width: $bp-mobile-main) {
+  .is-open .com-faq__answer {
+    margin-top:-5px;
+  }
+  .com-faq {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    width: 100%;
+  }
+
+  .com-faq__header--title-only .titulo-seccion {
+    margin-bottom: 0;
+  }
+
+  .com-faq__question {
+    padding: 18px 0 17px 0;
+  }
+
+  .com-faq__question-text {
+    @include paragraph-small;
+  }
+
+  .com-faq__answer p {
+    @include paragraph-small;
+    margin: 0 0 17px;
+  }
+    .com-faq__item:last-child .com-faq__answer p {
+  padding-top:12px;
+  margin-bottom: 0;
+}
+}

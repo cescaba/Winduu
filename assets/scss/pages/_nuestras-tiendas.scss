@@ -1,0 +1,446 @@
+// pages/_nuestras-tiendas.scss
+
+.nuestras-tiendas {
+    width: 100%;
+    display: block;
+    padding-bottom: 10px; // Espacio al final de la página antes del footer
+
+    @media (max-width: $bp-tablet-main) {
+        padding-bottom: 128px;
+    }
+
+    @media (max-width: $bp-mobile) {
+        padding-bottom: 0px;
+    }
+
+    // El hero es full-bleed: el espacio arriba no debe tener altura
+    >.espacio-arriba-page:first-child {
+        min-height: 0;
+    }
+}
+
+.hero-tiendas {
+    width: 100%;
+    height: 1117px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+
+
+    @media (max-width: $bp-tablet-main) {
+        min-height: 100vh;
+        padding-bottom: 64px;
+        padding-top: 150px;
+    }
+
+    @media (max-width: $bp-mobile) {
+        padding: 0;
+        height: 100vh;
+        align-items: stretch;
+    }
+
+    .hero-tiendas__content {
+        max-width: 748px;
+        max-height: 475px;
+        margin-left: 162px;
+        padding: 56px;
+        border-radius: 18px;
+        background-color: rgba($color-blanco, 0.1);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        margin-bottom: 128px;
+
+        h2 {
+            @include head-large;
+            color: $color-blanco;
+            margin-bottom: 36px;
+        }
+
+        p {
+            @include paragraph-xlarge;
+            color: $color-gris-frio;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            height: 416px;
+            margin-left: 48px;
+
+            p {
+                @include paragraph-large;
+            }
+        }
+
+        @media (max-width: $bp-mobile) {
+            padding-left: 20px;
+            padding-right: 21px;
+            padding-top: 88px;
+            margin: 0;
+            max-width: 100%;
+            max-height: 100%;
+            width: 100%;
+            height: 100vh;
+
+            h2 {
+                @include head-medium;
+                font-size: 32px;
+                margin-bottom: 24px;
+            }
+
+            p {
+                margin-bottom: 36px;
+            }
+        }
+
+        .btn {
+            width: 135px;
+            max-height: 52px;
+        }
+    }
+}
+
+// Toggle: oculto en escritorio y tablet
+.hero-tiendas__view-toggle {
+    display: none;
+}
+
+.hero-tiendas__view-toggle-icon,
+.hero-tiendas__view-toggle-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+}
+
+.hero-tiendas__view-toggle-text {
+    display: none;
+}
+
+.hero-tiendas__media-duplicate {
+    display: none;
+}
+
+@media (max-width: $bp-mobile) {
+    .hero-tiendas {
+        position: relative;
+
+        // Modo imagen: oculta el contenido
+        &.is-media-mode {
+            .hero-tiendas__content {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .hero-tiendas__media-duplicate {
+                display: block;
+            }
+
+            .hero-tiendas__view-toggle-icon {
+                display: none;
+            }
+
+            .hero-tiendas__view-toggle-text {
+                display: inline-flex;
+            }
+        }
+    }
+
+    .hero-tiendas__view-toggle {
+        display: inline-flex;
+        position: absolute;
+        left: 20px;
+        bottom: 36px;
+        z-index: 4;
+        width: 52px;
+        height: 52px;
+        border: none;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 8px rgba(29, 28, 27, 0.04);
+        backdrop-filter: blur(9px);
+        -webkit-backdrop-filter: blur(9px);
+        color: $color-blanco;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .hero-tiendas__content {
+        transition: opacity 0.4s ease;
+    }
+
+    .hero-tiendas__media-duplicate {
+        position: absolute;
+        inset: 0;
+        z-index: 2; // sobre el contenido (z-index auto), bajo el toggle (z-index 4)
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 1;
+    }
+}
+
+// .encontrar-tienda NO necesita constraints de ancho: el componente COM08
+// ya tiene su propio <div class="container"> interno que gestiona los márgenes.
+// Aplicar width aquí causaría doble margen.
+.encontrar-tienda {
+    width: 100%;
+}
+
+// .formar-parte SÍ necesita los constraints porque su contenedor interno
+// (.nuestras-tiendas-container) no usa la clase .container.
+.formar-parte {
+    margin-left: auto;
+    margin-right: auto;
+
+    // Escritorio
+    @media (min-width: $bp-desktop) {
+        max-width: $container-desktop;
+    }
+
+    // Tablet grande (1022px – bp-desktop): replica .container → calc(100% - 96px)
+    @media (min-width: 1022px) and (max-width: #{$bp-desktop - 1px}) {
+        width: calc(100% - 96px);
+        max-width: none;
+    }
+
+    // Tablet pequeña / móvil grande (769px – 1021px): replica .container → calc(100% - 40px)
+    @media (min-width: ($bp-mobile + 1px)) and (max-width: 1021px) {
+        width: calc(100% - 40px);
+        max-width: none;
+    }
+
+    // Móvil
+    @media (max-width: $bp-mobile) {
+        max-width: calc(100% - 40px);
+        width: calc(100% - 40px);
+        border-radius: 18px;
+    }
+}
+
+.encontrar-tienda {
+    margin-top: 167px; // Espacio hero → primer elemento
+    margin-bottom: 180px; // Espacio entre elementos
+
+    .com08-store-locator {
+        padding: 0;
+
+        &__grid {
+            height: 856px;
+        }
+
+        &__left,
+        &__map {
+            height: 856px;
+        }
+
+        &__left {
+            flex: 0 0 407px !important; // Revert to standard to match 977px map in Figma
+        }
+
+        &__title {
+            @include head-medium;
+            color: $color-texto-alt !important;
+            max-width: 265px !important;
+            margin-bottom: 36px !important;
+        }
+    }
+
+    @media (max-width: $bp-tablet-main) {
+        margin-top: 100px;
+        margin-bottom: 128px;
+
+        .com08-store-locator__grid,
+        .com08-store-locator__left,
+        .com08-store-locator__map {
+            height: 634px;
+        }
+    }
+
+    @media (max-width: $bp-mobile) {
+        margin-top: 96px;
+        margin-bottom: 96px;
+
+        .com08-store-locator__grid,
+        .com08-store-locator__left,
+        .com08-store-locator__map {
+            height: auto;
+        }
+
+        .com08-store-locator__map {
+            height: 300px;
+        }
+    }
+}
+
+.formar-parte {
+    margin-bottom: 180px;
+    background-color: $color-gris-frio;
+    border-radius: 18px;
+    overflow: hidden;
+
+    // Clase específica para no sobreescribir .container global
+    .nuestras-tiendas-container {
+        display: flex;
+        gap: 0;
+        width: 100%;
+        align-items: stretch;
+    }
+
+    @media (max-width: $bp-tablet-main) {
+        margin-bottom: 0;
+    }
+
+    @media (max-width: $bp-mobile) {
+        margin-bottom: 96px;
+
+        .nuestras-tiendas-container {
+            flex-direction: column;
+        }
+    }
+
+    .formar-parte-txt {
+        flex: 1;
+        height: auto; // Se adapta al alto de la imagen (align-items: stretch en el padre)
+        padding: 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        h2 {
+            @include head-large;
+            color: $color-negro;
+            margin-bottom: 36px;
+            max-width: 560px;
+        }
+
+        p {
+            @include paragraph-xlarge;
+            color: $color-texto-alt;
+            margin-bottom: 48px;
+            max-width: 560px;
+        }
+
+        .btns {
+            display: inline-flex;
+            gap: 11px;
+            max-height: 52px;
+            align-items: center;
+
+            .btn {
+                text-decoration: none;
+            }
+
+            //
+
+            .btn-icon--blanco {
+                @include btn-blanco; // Usa tu mixin global
+                border: 1px solid $color-negro;
+                width: 194.86px; // Tu ancho específico de esta página
+
+                &:hover {
+                    @include btn-lima;
+                    border-color: #C1F945 !important;
+                }
+            }
+
+            //
+
+            .btn--negro {
+                @include btn-negro; // Usa tu mixin global
+                width: 124.86px;
+
+                &:hover {
+                    @include btn-lima; // En hover aplicamos el mixin lima
+                    background-color: #C1F945 !important; // Aseguramos el color exacto
+                }
+            }
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            flex: 1;
+            width: auto;
+            height: auto;
+            min-height: 430px;
+            padding: 56px;
+
+            h2 {
+                @include head-medium;
+                width: 449px;
+                margin-bottom: 18px;
+            }
+
+            p {
+                @include paragraph-large;
+                width: 449px;
+            }
+        }
+
+        @media (max-width: $bp-mobile) {
+            padding: 36px 36px 56px;
+            order: 1;
+            justify-content: flex-start;
+
+            h2 {
+                @include head-medium;
+                width: 290px;
+                margin-bottom: 24px;
+            }
+
+            p {
+                @include paragraph-large;
+                width: 290px;
+                margin-bottom: 36px;
+            }
+
+            .btns {
+                flex-direction: column;
+                align-items: flex-start;
+                max-height: none;
+
+                .btn {
+                    width: auto;
+                    height: 52px;
+                }
+            }
+        }
+    }
+
+    .img-formar-parte {
+        flex: 1;
+        min-height: 588px;
+        height: auto;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: $bp-tablet-main) {
+            flex: 1;
+            min-height: 430px;
+            height: auto;
+        }
+
+        @media (max-width: $bp-mobile) {
+            order: 2;
+            width: 100%;
+            aspect-ratio: 4/3;
+            flex-shrink: 0;
+            border-radius: 0 !important;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+        }
+    }
+}

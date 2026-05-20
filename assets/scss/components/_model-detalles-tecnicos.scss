@@ -1,0 +1,187 @@
+﻿// modal-detalle-tecnico.scss jerico
+// Estilos del componente `product-specs` (tarjeta de detalles tecnicos).
+.technical-details-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  width: 100%;
+}
+
+@media (max-width: 1194px) {
+  .technical-details-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (max-width: 768px) {
+  .technical-details-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+.product-specs {
+  &__card {
+    background: $color-blanco;
+    border-radius: 18px;
+    border: 1px solid $color-gris-claro;
+    padding: 35px 42px;
+  }
+
+  // Estructura de cabecera.
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 23px;
+  }
+
+  // Estructura del cuerpo y separador superior.
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    border-top: 1px solid #ECECEC;
+    padding-top: 20px;
+  }
+
+  &__title {
+    @include head-medium;
+    margin: 0;
+    text-align: left;
+  }
+
+  &__subtitle {
+    @include detail-text-small;
+    margin: 0;
+    text-align: left;
+    color: #82807F;
+  }
+
+  // Listado de filas tecnicas.
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    padding-bottom: 19px;
+    border-bottom: 1px solid #ECECEC;
+  }
+
+  &__row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &__label {
+    @include detail-text-small;
+    text-align: left;
+    color: $color-negro;
+  }
+
+  &__value {
+    @include paragraph-small;
+    text-align: right;
+    color: #82807F;
+  }
+
+  // Mobile: layout vertical por fila y tipografia compacta.
+  @media (max-width: $bp-mobile-main) {
+    &__card {
+      padding: 36px 42px;
+      border-radius: 24px;
+    }
+
+    &__row {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-bottom: 12px;
+    }
+
+    &__header {
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    &__body {
+      padding-top: 12px;
+      gap: 24px;
+    }
+
+    &__title {
+      @include head-xsmall;
+    }
+
+    &__subtitle {
+      @include detail-text-small;
+    }
+
+    &__label {
+      @include detail-text-small;
+    }
+
+    &__value {
+      @include paragraph-small;
+      text-align: left;
+    }
+
+    &__body {
+      gap: 12px;
+    }
+  }
+
+  // Tablet: mantiene composicion con ajustes de radio y escala tipografica.
+  @media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+    &__card {
+      border-radius: 12px;
+    }
+
+    &__header {
+      gap: 4px;
+    }
+
+    &__title {
+      @include head-xsmall;
+    }
+
+    &__subtitle {
+      @include detail-text-small;
+    }
+
+    &__label {
+      @include detail-text-small;
+    }
+
+    &__value {
+      @include paragraph-small;
+    }
+
+  }
+}
+
+// Tablet: solo cuando hay 3 o más tarjetas técnicas en la grilla,
+// los items/values pasan a columna y alineados al inicio.
+@media (min-width: ($bp-mobile-main + 1px)) and (max-width: $bp-tablet-main) {
+  .technical-details-section__grid:has(> .product-specs:nth-child(3)) {
+    .product-specs__row {
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .product-specs__value {
+      text-align: left;
+    }
+  }
+}
